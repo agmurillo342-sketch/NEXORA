@@ -1,22 +1,89 @@
-const demoProducts = [
-  { id:"demo-audio-1", name:"Auriculares Studio S1", category:"Audio", type:"physical", price:1299, featured:true, new:false, availability:"Inventario disponible", description:"Producto de demostración para validar la estructura de una ficha física." },
-  { id:"demo-office-1", name:"Kit de organización semanal", category:"Oficina", type:"digital", price:149, featured:true, new:true, availability:"Entrega digital", description:"Plantilla digital editable de demostración." },
-  { id:"demo-tech-1", name:"Hub compacto USB-C", category:"Tecnología", type:"physical", price:699, featured:true, new:true, availability:"Bajo pedido", description:"Producto físico de demostración. No existe inventario confirmado." },
-  { id:"demo-gaming-1", name:"Set periférico minimal", category:"Gaming", type:"physical", price:899, featured:true, new:false, availability:"Próximamente", description:"Ejemplo visual de ficha de producto físico." },
-  { id:"demo-digital-1", name:"Guía de productividad esencial", category:"Productos digitales", type:"digital", price:99, featured:false, new:true, availability:"Entrega digital", description:"Guía digital de demostración." },
-  { id:"demo-mobile-1", name:"Soporte móvil ajustable", category:"Telefonía", type:"physical", price:249, featured:false, new:true, availability:"Agotado", description:"Ejemplo de una variante de telefonía sin existencia confirmada." }
+const catalogItems = [
+  {
+    id:"web-esencial",
+    name:"Página web Esencial",
+    category:"Páginas web para negocios",
+    type:"service",
+    price:1999,
+    maintenance:150,
+    featured:true,
+    new:false,
+    availability:"Solicitud manual",
+    cardText:"Hasta 4 secciones, formulario de contacto y enlace a WhatsApp.",
+    description:"Una página web responsive para presentar un negocio y facilitar que sus clientes se pongan en contacto.",
+    features:["Hasta 4 secciones","Diseño responsive","Formulario de contacto","Enlace a WhatsApp"],
+    delivery:"Plazo orientativo: 2 días hábiles, sujeto a confirmar alcance y recepción de materiales.",
+    fulfillment:"Servicio personalizado. El trabajo comienza únicamente después de confirmar el pago y acordar el alcance.",
+    priceNote:"Precio inicial; el precio final depende de las necesidades y el alcance acordado."
+  },
+  {
+    id:"web-profesional",
+    name:"Página web Profesional",
+    category:"Páginas web para negocios",
+    type:"service",
+    price:2999,
+    maintenance:200,
+    featured:true,
+    new:false,
+    availability:"Solicitud manual",
+    cardText:"Hasta 7 secciones, galería o portafolio y SEO básico.",
+    description:"Una presencia web ampliada para negocios que necesitan mostrar su trabajo, ubicación y canales sociales.",
+    features:["Hasta 7 secciones","Galería o portafolio","Optimización SEO básica","Enlaces a redes sociales","Mapa de ubicación"],
+    delivery:"Plazo orientativo de 24 horas; se confirma según alcance, materiales y disponibilidad.",
+    fulfillment:"Servicio personalizado. El trabajo comienza únicamente después de confirmar el pago y acordar el alcance.",
+    priceNote:"Precio inicial; el precio final depende de las necesidades y el alcance acordado."
+  },
+  {
+    id:"web-premium",
+    name:"Página web Premium",
+    category:"Páginas web para negocios",
+    type:"service",
+    price:3999,
+    maintenance:200,
+    featured:true,
+    new:true,
+    availability:"Solicitud manual",
+    cardText:"Incluye lo del plan Profesional, con soporte prioritario.",
+    description:"El plan Profesional con soporte prioritario y dominio personalizado cuando corresponda. Cualquier función adicional requiere confirmación previa.",
+    features:["Hasta 7 secciones","Diseño responsive","Galería o portafolio","Optimización SEO básica","Enlaces a redes sociales","Mapa de ubicación","Dominio personalizado cuando corresponda, sujeto a confirmación","Soporte prioritario","Funciones avanzadas solo si se confirma su disponibilidad y alcance"],
+    delivery:"Plazo por confirmar según el alcance solicitado.",
+    fulfillment:"Servicio personalizado. El trabajo comienza únicamente después de confirmar el pago y acordar el alcance.",
+    priceNote:"Precio inicial; dominio, costos asociados y alcance final se confirman antes de aceptar la solicitud."
+  },
+  {
+    id:"plantilla-menu-editable",
+    name:"Plantilla de menú editable",
+    category:"Plantillas de menús",
+    type:"digital",
+    price:99,
+    featured:true,
+    new:true,
+    availability:"Entrega tras revisión manual",
+    cardText:"Plantilla editable para que un negocio presente su menú.",
+    description:"Una plantilla de menú editable para restaurantes y negocios de alimentos. Los formatos, programas compatibles y número de páginas todavía están por definir.",
+    features:["Plantilla editable","Pensada para menús de negocios","Formato y compatibilidad por confirmar","Entrega digital después de confirmar manualmente el pago"],
+    delivery:"La entrega del archivo se habilitará después de confirmar el pago y definir el formato disponible.",
+    fulfillment:"Producto digital. No hay una descarga automática configurada.",
+    priceNote:"Precio publicado para la plantilla; disponibilidad y detalles finales sujetos a confirmación."
+  }
+];
+
+const catalogCategories = [
+  { name:"Páginas web para negocios", number:"01", type:"service" },
+  { name:"Plantillas de menús", number:"02", type:"digital" },
+  { name:"Recursos digitales para emprendedores", number:"03", type:"digital" }
 ];
 
 const ROUTES = {
-  home: "/index.html",
-  catalog: "/pages/catalogo.html",
-  product: "/pages/producto.html",
-  cart: "/pages/carrito.html",
-  checkout: "/pages/checkout.html",
-  information: "/pages/informacion.html"
+  home:"/index.html",
+  catalog:"/pages/catalogo.html",
+  product:"/pages/producto.html",
+  cart:"/pages/carrito.html",
+  checkout:"/pages/checkout.html",
+  information:"/pages/informacion.html"
 };
 
-const money = value => new Intl.NumberFormat("es-MX", { style:"currency", currency:"MXN" }).format(value);
+const money = value => new Intl.NumberFormat("es-MX", { style:"currency", currency:"MXN", maximumFractionDigits:0 }).format(value);
 
 function routeUrl(route, params = {}) {
   const url = new URL(ROUTES[route], window.location.origin);
@@ -28,24 +95,38 @@ function canAddToCart(product) {
   return product && product.availability !== "Agotado" && product.availability !== "Próximamente";
 }
 
+function productTypeLabel(product) {
+  return product.type === "service" ? "Servicio web personalizado" : "Producto digital";
+}
+
+function priceText(product) {
+  const starting = product.type === "service" ? "Desde " : "";
+  return `${starting}${money(product.price)} MXN`;
+}
+
 function availabilityDescription(product) {
-  const notes = {
-    "Inventario disponible":"Disponible (demo; inventario no confirmado)",
-    "Bajo pedido":"Bajo pedido (demo; operación no configurada)",
-    "Agotado":"Agotado (demostración)",
-    "Próximamente":"Próximamente (demostración)",
-    "Entrega digital":"Digital (demo; entrega no configurada)"
-  };
-  return notes[product.availability] || "Estado de demostración";
+  if (product.type === "service") return "Solicitud y alcance sujetos a confirmación manual.";
+  return "Producto digital editable; entrega posterior a la revisión manual del pago.";
 }
 
 function getCart() {
-  try { return JSON.parse(localStorage.getItem("nexora-cart") || "[]"); }
-  catch { return []; }
+  try {
+    const stored = JSON.parse(localStorage.getItem("nexora-cart") || "[]");
+    if (!Array.isArray(stored)) return [];
+    return stored.filter(item =>
+      item &&
+      catalogItems.some(product => product.id === item.id && canAddToCart(product)) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    );
+  } catch {
+    return [];
+  }
 }
 
 function saveCart(cart) {
   localStorage.setItem("nexora-cart", JSON.stringify(cart));
+  localStorage.removeItem("nexora-request-draft");
   updateCartCount();
   window.dispatchEvent(new CustomEvent("cartchange"));
 }
@@ -56,10 +137,13 @@ function updateCartCount() {
 }
 
 function addToCart(id) {
-  const product = demoProducts.find(item => item.id === id);
-  if (!product) return;
+  const product = catalogItems.find(item => item.id === id);
+  if (!product) {
+    announce("No encontramos esta solución en el catálogo.");
+    return;
+  }
   if (!canAddToCart(product)) {
-    announce(`${product.name}: ${product.availability.toLowerCase()}. No se puede agregar.`);
+    announce(`${product.name}: no está disponible para agregar.`);
     return;
   }
   const cart = getCart();
@@ -67,7 +151,7 @@ function addToCart(id) {
   if (existing) existing.quantity += 1;
   else cart.push({ id, quantity:1 });
   saveCart(cart);
-  announce(`${product.name} agregado al carrito`);
+  announce(`${product.name} agregado a tu solicitud`);
 }
 
 function announce(message) {
@@ -80,26 +164,33 @@ function announce(message) {
   }
   region.textContent = message;
   clearTimeout(region.hideTimer);
-  region.hideTimer = setTimeout(() => region.remove(), 2600);
+  region.hideTimer = setTimeout(() => region.remove(), 3200);
 }
 
 function productCard(product) {
   const productUrl = routeUrl("product", { id:product.id });
-  const availability = canAddToCart(product)
-    ? `<button class="quick-add" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">+</button>`
-    : `<span class="unavailable-label">${product.availability}</span>`;
+  const action = product.type === "service"
+    ? `<a class="button button-outline service-card-cta" href="${productUrl}">Ver plan y solicitar</a>`
+    : canAddToCart(product)
+      ? `<button class="quick-add" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} a tu solicitud">+</button>`
+      : `<span class="unavailable-label">${product.availability}</span>`;
+  const maintenance = product.maintenance
+    ? `<p class="maintenance-summary">Mantenimiento: ${money(product.maintenance)} MXN/mes</p>`
+    : "";
   return `<article class="product-card">
-    <a href="${productUrl}" aria-label="Ver ficha de ${product.name}">
-      <div class="product-media ${product.type === "digital" ? "digital" : ""}">
-        <span class="demo-tag">Demostración</span>
-        <div class="product-art" aria-hidden="true"></div>
+    <a href="${productUrl}" aria-label="Ver detalles de ${product.name}">
+      <div class="product-media ${product.type}" role="img" aria-label="Ilustración de ${productTypeLabel(product).toLowerCase()}">
+        <span class="product-art" aria-hidden="true"></span>
       </div>
     </a>
     <div class="product-info">
-      <span class="product-type">${product.type === "digital" ? "Producto digital" : "Producto físico"} · ${product.category}</span>
+      <span class="product-type">${productTypeLabel(product)} · ${product.category}</span>
       <h3><a href="${productUrl}">${product.name}</a></h3>
+      <p class="product-card-copy">${product.cardText}</p>
+      ${maintenance}
       <p class="availability-state">${availabilityDescription(product)}</p>
-      <div class="product-meta"><span class="price">${money(product.price)}</span>${availability}</div>
+      <div class="product-meta"><span class="price">${priceText(product)}</span>${product.type === "digital" ? action : ""}</div>
+      ${product.type === "service" ? action : ""}
     </div>
   </article>`;
 }
@@ -149,15 +240,11 @@ function initHeader() {
 function initHome() {
   const categoryGrid = document.querySelector("#category-grid");
   if (!categoryGrid) return;
-  const categories = [
-    ["Tecnología","01"],["Telefonía","02"],["Computación","03"],["Gaming","04"],
-    ["Audio","05"],["Accesorios","06"],["Productos digitales","07"],["Otras categorías","08"]
-  ];
-  categoryGrid.innerHTML = categories.map(([name, number]) =>
-    `<a class="category-card" href="${routeUrl("catalog", { categoria:name })}"><span aria-hidden="true">${number}</span><strong>${name}</strong></a>`
+  categoryGrid.innerHTML = catalogCategories.map(category =>
+    `<a class="category-card" href="${routeUrl("catalog", { categoria:category.name })}"><span aria-hidden="true">${category.number}</span><strong>${category.name}</strong></a>`
   ).join("");
-  document.querySelector("#featured-products").innerHTML = demoProducts.filter(p => p.featured).slice(0,4).map(productCard).join("");
-  document.querySelector("#new-products").innerHTML = demoProducts.filter(p => p.new).slice(0,4).map(productCard).join("");
+  document.querySelector("#featured-products").innerHTML = catalogItems.filter(item => item.featured).map(productCard).join("");
+  document.querySelector("#new-products").innerHTML = catalogItems.filter(item => item.new).map(productCard).join("");
 }
 
 function initCatalog() {
@@ -174,14 +261,16 @@ function initCatalog() {
   if (params.get("categoria")) category.value = params.get("categoria");
 
   function render() {
-    let items = [...demoProducts];
+    let items = [...catalogItems];
     const query = searchInput.value.trim().toLowerCase();
-    if (query) items = items.filter(p => `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query));
-    if (category.value) items = items.filter(p => p.category === category.value);
+    if (query) items = items.filter(item =>
+      `${item.name} ${item.category} ${item.description} ${item.cardText} ${item.features.join(" ")}`.toLowerCase().includes(query)
+    );
+    if (category.value) items = items.filter(item => item.category === category.value);
     const type = document.querySelector("input[name='type']:checked")?.value;
-    if (type) items = items.filter(p => p.type === type);
+    if (type) items = items.filter(item => item.type === type);
     const availability = document.querySelector("input[name='availability']:checked")?.value;
-    if (availability) items = items.filter(p => p.availability === availability);
+    if (availability) items = items.filter(item => item.availability === availability);
     const [key, direction] = sort.value.split("-");
     items.sort((a,b) => {
       if (key === "price") return direction === "asc" ? a.price-b.price : b.price-a.price;
@@ -215,7 +304,7 @@ function initCatalog() {
   });
   const urlType = params.get("tipo");
   if (urlType) {
-    const typeInput = document.querySelector(`input[name="type"][value="${urlType === "physical" ? "physical" : "digital"}"]`);
+    const typeInput = [...document.querySelectorAll("input[name='type']")].find(input => input.value === urlType);
     if (typeInput) typeInput.checked = true;
   }
   render();
@@ -224,24 +313,44 @@ function initCatalog() {
 function initProduct() {
   if (!document.body.matches("[data-page='product']")) return;
   const id = new URLSearchParams(location.search).get("id");
-  const product = demoProducts.find(p => p.id === id) || demoProducts[0];
+  const product = catalogItems.find(item => item.id === id);
+  if (!product) {
+    document.querySelector("[data-product-title]").textContent = "No encontramos esta solución";
+    document.querySelector("[data-product-description]").textContent = "Vuelve al catálogo para consultar los servicios y productos disponibles.";
+    document.querySelector("[data-add-product]").disabled = true;
+    document.querySelector("[data-add-product]").textContent = "No disponible";
+    return;
+  }
   document.querySelector("[data-product-title]").textContent = product.name;
-  document.querySelector("[data-product-price]").textContent = money(product.price);
+  document.querySelector("[data-product-price]").textContent = priceText(product);
   document.querySelector("[data-product-category]").textContent = product.category;
   document.querySelector("[data-product-breadcrumb-category]").textContent = product.category;
-  document.querySelector("[data-product-type]").textContent = product.type === "digital" ? "Producto digital" : "Producto físico";
+  document.querySelector("[data-product-type]").textContent = productTypeLabel(product);
   document.querySelector("[data-product-description]").textContent = product.description;
   document.querySelector("[data-product-availability]").textContent = availabilityDescription(product);
+  document.querySelector("[data-product-price-note]").textContent = product.priceNote;
+  document.querySelector("[data-product-maintenance]").textContent = product.maintenance
+    ? `${money(product.maintenance)} MXN/mes`
+    : "No aplica";
+  document.querySelector("[data-product-delivery]").textContent = product.delivery;
+  document.querySelector("[data-product-fulfillment]").textContent = product.fulfillment;
+  document.querySelector("[data-product-features]").innerHTML = product.features.map(feature => `<li>${feature}</li>`).join("");
   const addButton = document.querySelector("[data-add-product]");
   addButton.dataset.add = product.id;
   addButton.disabled = !canAddToCart(product);
-  addButton.textContent = canAddToCart(product) ? "Agregar al carrito" : product.availability;
-  addButton.setAttribute("aria-label", canAddToCart(product)
-    ? `Agregar ${product.name} al carrito`
-    : `${product.name}: ${product.availability}; no disponible para agregar`);
+  addButton.textContent = product.type === "service" ? "Agregar a mi solicitud" : "Agregar al carrito";
+  addButton.setAttribute("aria-label", product.type === "service"
+    ? `Agregar ${product.name} a mi solicitud`
+    : `Agregar ${product.name} al carrito`);
+  const illustration = document.querySelector("[data-product-illustration]");
+  illustration.classList.add(product.type);
+  illustration.setAttribute(
+    "aria-label",
+    product.type === "service" ? "Ilustración de una página web para negocio" : "Ilustración de una plantilla de menú editable"
+  );
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = `${product.name}, ficha de demostración. ${product.description}`;
-  document.title = `${product.name} — Marca Temporal`;
+  if (description) description.content = `${product.name} de NEXORA: ${product.description}`;
+  document.title = `${product.name} — NEXORA`;
 }
 
 function initCart() {
@@ -250,37 +359,47 @@ function initCart() {
   function render() {
     const cart = getCart();
     if (!cart.length) {
-      container.innerHTML = `<div class="empty-state"><div><h2>Tu carrito está vacío</h2><p><a class="button button-primary" href="${ROUTES.catalog}">Explorar catálogo</a></p></div></div>`;
-      updateSummary([]);
+      container.innerHTML = `<div class="empty-state"><div><h2>Tu solicitud está vacía</h2><p><a class="button button-primary" href="${ROUTES.catalog}">Ver soluciones</a></p></div></div>`;
+      updateSummary([], 0);
       return;
     }
     let subtotal = 0;
     container.innerHTML = cart.map(item => {
-      const product = demoProducts.find(p => p.id === item.id);
+      const product = catalogItems.find(entry => entry.id === item.id);
       if (!product) return "";
       subtotal += product.price * item.quantity;
-      return `<article class="cart-item" data-cart-id="${item.id}">
-        <div class="cart-thumb"><span></span></div>
-        <div><small>${product.category}</small><h3>${product.name}</h3><strong>${money(product.price)}</strong></div>
-        <div class="cart-actions"><div class="qty-control"><button type="button" data-qty="-1" aria-label="Reducir cantidad">−</button><span>${item.quantity}</span><button type="button" data-qty="1" aria-label="Aumentar cantidad">+</button></div><button class="remove-button" type="button" data-remove>Eliminar</button></div>
+      return `<article class="cart-item" data-cart-id="${product.id}">
+        <div class="cart-thumb ${product.type}" role="img" aria-label="Ilustración de ${productTypeLabel(product)}"><span aria-hidden="true"></span></div>
+        <div class="cart-item-copy">
+          <small>${productTypeLabel(product)} · ${product.category}</small>
+          <h3>${product.name}</h3>
+          <strong>${priceText(product)}</strong>
+          ${product.maintenance ? `<p>Mantenimiento: ${money(product.maintenance)} MXN/mes</p>` : ""}
+        </div>
+        <div class="cart-actions">
+          <div class="qty-control"><button type="button" data-qty="-1" aria-label="Reducir cantidad de ${product.name}">−</button><span>${item.quantity}</span><button type="button" data-qty="1" aria-label="Aumentar cantidad de ${product.name}">+</button></div>
+          <button class="remove-button" type="button" data-remove aria-label="Quitar ${product.name}">Quitar</button>
+        </div>
       </article>`;
     }).join("");
     updateSummary(cart, subtotal);
   }
-  function updateSummary(cart, subtotal=0) {
-    document.querySelector("[data-subtotal]").textContent = money(subtotal);
-    document.querySelector("[data-discount]").textContent = money(0);
-    document.querySelector("[data-shipping]").textContent = cart.length ? "Por calcular" : money(0);
-    document.querySelector("[data-total]").textContent = money(subtotal);
+  function updateSummary(cart, subtotal) {
+    const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
+    document.querySelector("[data-subtotal]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
+    document.querySelector("[data-total]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
+    document.querySelector("[data-cart-estimate]").textContent = includesService
+      ? "Importe referencial: los servicios se cotizan según el alcance. Mantenimiento mensual se confirma por plan."
+      : "Importe referencial de productos digitales; disponibilidad y precio sujetos a confirmación.";
   }
   container.addEventListener("click", event => {
     const itemElement = event.target.closest("[data-cart-id]");
     if (!itemElement) return;
     const id = itemElement.dataset.cartId;
     const cart = getCart();
-    const item = cart.find(p => p.id === id);
+    const item = cart.find(entry => entry.id === id);
     if (event.target.matches("[data-remove]")) {
-      saveCart(cart.filter(p => p.id !== id));
+      saveCart(cart.filter(entry => entry.id !== id));
     } else if (event.target.matches("[data-qty]") && item) {
       item.quantity = Math.max(1, item.quantity + Number(event.target.dataset.qty));
       saveCart(cart);
@@ -296,19 +415,38 @@ function initCheckout() {
   const cart = getCart();
   const count = cart.reduce((sum,item) => sum + item.quantity, 0);
   const subtotal = cart.reduce((sum,item) => {
-    const product = demoProducts.find(p => p.id === item.id);
+    const product = catalogItems.find(entry => entry.id === item.id);
     return sum + (product?.price || 0) * item.quantity;
   },0);
+  const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
   document.querySelector("[data-checkout-count]").textContent = `${count} artículo${count === 1 ? "" : "s"}`;
-  document.querySelector("[data-checkout-total]").textContent = money(subtotal);
+  document.querySelector("[data-checkout-total]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
+  document.querySelector("[data-checkout-items]").innerHTML = cart.length
+    ? cart.map(item => {
+      const product = catalogItems.find(entry => entry.id === item.id);
+      return product ? `<li><span>${product.name} × ${item.quantity}<small>${productTypeLabel(product)}</small></span><strong>${priceText({ type:product.type, price:product.price * item.quantity })}</strong></li>` : "";
+    }).join("")
+    : "<li>Agrega una solución al carrito para preparar una solicitud.</li>";
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
     if (!count) {
-      announce("Agrega al menos un producto antes de preparar el pedido");
+      announce("Agrega una solución antes de preparar la solicitud.");
       return;
     }
-    announce("El pago real no está habilitado. Configura un proveedor antes de cobrar.");
+    const draft = {
+      status:"pendiente-local",
+      createdAt:new Date().toISOString(),
+      items:cart.map(item => ({ id:item.id, quantity:item.quantity }))
+    };
+    try {
+      localStorage.setItem("nexora-request-draft", JSON.stringify(draft));
+      const status = document.querySelector("#request-status");
+      status.textContent = "Borrador pendiente guardado solo en este navegador. NEXORA no lo ha recibido; no es un pedido real.";
+      status.classList.add("request-saved");
+      announce("Borrador guardado localmente; no se envió a NEXORA.");
+    } catch {
+      announce("No se pudo guardar el borrador en este navegador. No se envió ninguna solicitud.");
+    }
   });
 }
 

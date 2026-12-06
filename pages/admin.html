@@ -1,5 +1,35 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Vista previa del panel administrativo de demostración. No muestra ni gestiona pedidos reales."><title>Panel administrativo de demostración — Marca Temporal</title><link rel="stylesheet" href="../style.css"></head>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Vista previa del panel interno de NEXORA. No está conectado a autenticación ni administra solicitudes reales.">
+  <title>Panel interno de vista previa — NEXORA</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
 <body>
-<a class="skip-link" href="#admin-main">Saltar al contenido</a>
-<div class="admin-layout"><aside class="admin-sidebar"><a class="brand" href="../index.html"><span class="brand-mark">M</span><span>Marca <strong>Temporal</strong></span></a><nav class="admin-nav" aria-label="Administración"><a class="active" href="#">Resumen</a><a href="#">Productos</a><a href="#">Pedidos</a><a href="#">Inventario</a><a href="#">Clientes</a></nav></aside><main class="admin-main" id="admin-main"><h1>Resumen</h1><section class="admin-metrics" aria-label="Métricas de demostración"><article class="metric"><small>Ventas</small><strong>—</strong></article><article class="metric"><small>Pedidos</small><strong>0</strong></article><article class="metric"><small>Productos de ejemplo</small><strong>6</strong></article></section><h2 style="margin-top:34px;font-size:17px">Pedidos recientes</h2><table class="admin-table"><caption class="visually-hidden">Pedidos de demostración</caption><thead><tr><th scope="col">Pedido</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col">Total</th></tr></thead><tbody><tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin pedidos reales. El panel requiere autenticación y Supabase.</td></tr></tbody></table><p class="checkout-disabled" style="margin-top:24px">Panel protegido pendiente: esta maqueta no concede permisos ni administra datos reales.</p></main></div>
-<script src="../script.js"></script></body></html>
+  <a class="skip-link" href="#admin-main">Saltar al contenido</a>
+  <div class="announcement"><span>NEXORA</span> Panel de vista previa · Sin autenticación ni datos reales</div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="brand" href="../index.html" aria-label="NEXORA, inicio"><span class="brand-mark">N</span><span>NEXORA</span></a>
+      <nav class="admin-nav" aria-label="Secciones ilustrativas"><span class="active">Resumen</span><span>Servicios</span><span>Solicitudes</span><span>Pagos</span></nav>
+    </aside>
+    <main class="admin-main" id="admin-main">
+      <h1>Vista previa</h1>
+      <section class="admin-metrics" aria-label="Indicadores sin datos conectados">
+        <article class="metric"><small>Ventas</small><strong>—</strong></article>
+        <article class="metric"><small>Solicitudes recibidas</small><strong>—</strong></article>
+        <article class="metric"><small>Soluciones en catálogo</small><strong>4</strong></article>
+      </section>
+      <h2 class="admin-section-title">Solicitudes recientes</h2>
+      <table class="admin-table">
+        <caption class="visually-hidden">Solicitudes pendientes de conexión a un sistema real</caption>
+        <thead><tr><th scope="col">Referencia</th><th scope="col">Cliente</th><th scope="col">Estado</th><th scope="col">Importe</th></tr></thead>
+        <tbody><tr><td colspan="4" class="admin-empty">No hay solicitudes en un sistema real. Este panel es solo una vista previa.</td></tr></tbody>
+      </table>
+      <p class="checkout-disabled">La administración requiere backend, autenticación y permisos; nada de eso está activo en esta página.</p>
+    </main>
+  </div>
+</body>
+</html>

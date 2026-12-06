@@ -1,18 +1,22 @@
-# Plataforma temporal de comercio digital
+# NEXORA
 
-MVP estático basado en HTML, CSS y JavaScript moderno. El nombre, los datos comerciales y las integraciones son marcadores pendientes.
+Sitio estático para presentar servicios de páginas web a pequeños negocios y una plantilla digital de menú. Está construido con HTML, CSS y JavaScript, sin frameworks ni dependencias de ejecución.
 
-## Estado
+## Alcance actual
 
-Incluye inicio, catálogo con búsqueda/filtros, ficha de producto, carrito persistente con localStorage, checkout preparado sin cobro real, páginas informativas y maqueta de administración.
-
-Los productos actuales son datos de demostración claramente identificados y no representan inventario confirmado.
+- Tres planes de desarrollo web con precios iniciales y mantenimiento mensual.
+- Plantilla editable de menú a $99 MXN; formato y compatibilidad aún por definir.
+- Catálogo con búsqueda, filtros por tipo/categoría y fichas individuales.
+- Carrito local para preparar una solicitud con servicios y productos digitales.
+- Borrador de solicitud guardado únicamente en el navegador; no se envía a NEXORA ni crea un pedido real.
+- Pagos automáticos, backend, autenticación e inventario no están conectados.
+- SPEI se plantea como proceso manual. No se muestran datos bancarios; cualquier instrucción requerirá confirmación previa y verificación manual.
 
 ## Ejecutar localmente
 
 Desde PowerShell:
 
-```powers
+```powershell
 cd C:\PROYECTOS\Nexora
 python -m http.server 4173
 ```
@@ -23,32 +27,27 @@ Abrir `http://localhost:4173`.
 
 - `/index.html`
 - `/pages/catalogo.html`
-- `/pages/producto.html?id=demo-audio-1`
+- `/pages/producto.html?id=web-esencial`
+- `/pages/producto.html?id=plantilla-menu-editable`
 - `/pages/carrito.html`
 - `/pages/checkout.html`
-- `/pages/admin.html`
 - `/pages/informacion.html`
+- `/pages/admin.html` (vista previa, no protegida ni conectada)
 
-## Supabase
+## Datos pendientes antes de operar
 
-Ejecutar `supabase/schema.sql` en el editor SQL de Supabase. El esquema incluye roles, perfiles, catálogo, inventario, pedidos, pagos, activos digitales, descuentos y RLS.
+- Definir entidad legal, datos fiscales y domicilio.
+- Publicar aviso de privacidad, términos, cancelaciones y políticas aplicables.
+- Definir canal oficial para confirmar solicitudes.
+- Confirmar alcances, entregables, plazos y precios de cada servicio.
+- Definir formato, compatibilidad y mecanismo de entrega de la plantilla.
+- Aprobar datos de la cuenta receptora SPEI y el proceso de verificación manual.
+- Implementar almacenamiento seguro de solicitudes antes de recopilar datos de clientes.
 
-La entrega digital debe usar archivos privados y una función Edge activada únicamente por una confirmación verificada del proveedor de pagos. El frontend no debe contener secretos.
+## Integraciones
 
-## Variables
-
-Copiar `.env.example` como referencia. No agregar claves privadas al HTML o JavaScript.
-
-## Pendiente antes de operar
-
-- Seleccionar y registrar la identidad comercial.
-- Configurar titular fiscal, razón social, domicilio, contacto y avisos legales.
-- Crear el proyecto Supabase y aplicar autenticación.
-- Definir proveedores, inventario real y costos de envío.
-- Configurar proveedor de pagos y webhook firmado.
-- Implementar verificación administrativa con Supabase Auth y RLS.
-- Configurar storage privado y entrega digital.
+No se conecta Supabase, autenticación, pagos ni servicios externos en esta fase. `supabase/schema.sql` es una preparación futura y no forma parte del flujo actual. No hay claves ni datos bancarios en el frontend.
 
 ## Despliegue
 
-El sitio puede desplegarse como sitio estático en Cloudflare Pages seleccionando el directorio raíz y sin comando de compilación.
+El proyecto puede servirse como sitio estático desde la raíz. No se ha ejecutado un despliegue como parte de esta fase.

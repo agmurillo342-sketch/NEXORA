@@ -3,43 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Ficha de producto de demostración. La disponibilidad, el precio y la entrega no representan una oferta comercial.">
-  <title>Ficha de producto de demostración — Marca Temporal</title>
+  <meta name="description" content="Consulta los detalles de una solución NEXORA. Precios, alcance y entrega se confirman manualmente antes de cualquier pago.">
+  <title>Solución digital — NEXORA</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body data-page="product">
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <div class="announcement"><span>Demo comercial</span> Ficha de demostración — no representa disponibilidad real</div>
+  <div class="announcement"><span>NEXORA</span> Solicitudes manuales · Pagos automáticos desactivados · Información sujeta a confirmación</div>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html" aria-label="Marca Temporal, inicio"><span class="brand-mark">M</span><span>Marca <strong>Temporal</strong></span></a>
-      <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="catalogo.html?tipo=digital">Digital</a><a href="catalogo.html?tipo=physical">Físico</a></nav>
+      <a class="brand" href="../index.html" aria-label="NEXORA, inicio"><span class="brand-mark">N</span><span>NEXORA</span></a>
+      <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="catalogo.html?tipo=service">Páginas web</a><a href="catalogo.html?tipo=digital">Plantillas</a><a href="catalogo.html">Soluciones</a></nav>
       <div class="header-actions">
         <button class="icon-button search-toggle" type="button" aria-label="Abrir búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg></button>
-        <a class="icon-button" href="carrito.html" aria-label="Ver carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" data-cart-count>0</span></a>
+        <a class="icon-button" href="carrito.html" aria-label="Ver solicitud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" data-cart-count>0</span></a>
         <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       </div>
     </div>
-    <form class="header-search" role="search"><label for="header-search-input">Buscar productos</label><input id="header-search-input" type="search" placeholder="Buscar productos"><button type="submit">Buscar</button></form>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"><a href="../index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="catalogo.html?tipo=digital">Digitales</a><a href="catalogo.html?tipo=physical">Físicos</a></nav>
+    <form class="header-search" role="search"><label for="header-search-input">Buscar soluciones</label><input id="header-search-input" type="search" placeholder="Buscar servicios o plantillas"><button type="submit">Buscar</button></form>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"><a href="../index.html">Inicio</a><a href="catalogo.html?tipo=service">Páginas web</a><a href="catalogo.html?tipo=digital">Plantillas</a><a href="catalogo.html">Todas las soluciones</a></nav>
   </header>
   <main id="main">
-    <div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / <a href="catalogo.html">Catálogo</a> / <span data-product-breadcrumb-category>Producto</span></div></div>
+    <div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / <a href="catalogo.html">Soluciones</a> / <span data-product-breadcrumb-category>Solución</span></div></div>
     <section class="product-detail">
-      <div class="product-media detail-visual" role="img" aria-label="Imagen ilustrativa de producto de demostración"><span class="demo-tag">Demostración</span><div class="product-art" aria-hidden="true"></div></div>
+      <div class="product-media detail-visual" data-product-illustration role="img" aria-label="Ilustración de una solución digital de NEXORA"><span class="product-art" aria-hidden="true"></span></div>
       <div class="detail-copy">
         <span class="product-type" data-product-type></span>
-        <h1 data-product-title>Producto de demostración</h1>
+        <h1 data-product-title>Solución digital</h1>
         <div class="price detail-price" data-product-price></div>
         <p data-product-description></p>
+        <p class="product-price-note" data-product-price-note></p>
         <dl class="product-specs">
           <dt>Categoría</dt><dd data-product-category></dd>
-          <dt>Disponibilidad ilustrativa</dt><dd data-product-availability></dd>
-          <dt>Entrega real</dt><dd>No configurada</dd>
-          <dt>Garantía</dt><dd>Pendiente de documentar</dd>
+          <dt>Estado de solicitud</dt><dd data-product-availability></dd>
+          <dt>Modalidad</dt><dd data-product-fulfillment></dd>
+          <dt>Mantenimiento</dt><dd data-product-maintenance></dd>
+          <dt>Plazo</dt><dd data-product-delivery></dd>
         </dl>
-        <p class="demo-disclaimer">La ficha, el precio y el estado son datos de demostración; no confirman inventario, venta ni entrega real.</p>
-        <button class="button button-primary" type="button" data-add-product>Agregar al carrito</button>
+        <h2 class="feature-heading">Incluye</h2>
+        <ul class="product-features" data-product-features></ul>
+        <p class="manual-flow-note">La solicitud se revisa manualmente. Cualquier servicio o archivo digital se inicia o entrega solo después de confirmar el pago.</p>
+        <button class="button button-primary" type="button" data-add-product>Añadir a mi solicitud</button>
       </div>
     </section>
   </main>

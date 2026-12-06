@@ -1,7 +1,43 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carrito — Marca Temporal</title><link rel="stylesheet" href="../style.css"></head>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Revisa los productos de demostración guardados en el carrito. No se realizan compras ni pagos reales.">
+  <title>Carrito de demostración — Marca Temporal</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
 <body data-page="cart">
-<div class="announcement"><span>Demo comercial</span> El pago real permanece deshabilitado</div>
-<header class="site-header"><div class="header-inner"><a class="brand" href="../index.html"><span class="brand-mark">M</span><span>Marca <strong>Temporal</strong></span></a><nav class="main-nav"><a href="../index.html">Inicio</a><a href="catalogo.html">Catálogo</a></nav><div class="header-actions"><a class="icon-button" href="carrito.html" aria-label="Carrito"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H7"></path></svg><span class="cart-count" data-cart-count>0</span></a></div></div></header>
-<main><div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / Carrito</div><h1>Tu carrito</h1></div>
-<div class="cart-layout"><div id="cart-items"></div><aside class="order-summary"><h2>Resumen del pedido</h2><div class="summary-row"><span>Subtotal</span><strong data-subtotal>$0</strong></div><div class="summary-row"><span>Descuento</span><strong data-discount>$0</strong></div><div class="summary-row"><span>Envío</span><strong data-shipping>$0</strong></div><div class="summary-row total"><span>Total</span><strong data-total>$0</strong></div><a class="button button-primary" href="checkout.html">Continuar</a></aside></div></main>
-<script src="../script.js"></script></body></html>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="announcement"><span>Demo comercial</span> El pago real permanece deshabilitado</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Marca Temporal, inicio"><span class="brand-mark">M</span><span>Marca <strong>Temporal</strong></span></a>
+      <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="catalogo.html?tipo=digital">Digital</a><a href="catalogo.html?tipo=physical">Físico</a></nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Abrir búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg></button>
+        <a class="icon-button" href="carrito.html" aria-label="Ver carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" data-cart-count>0</span></a>
+        <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <form class="header-search" role="search"><label for="header-search-input">Buscar productos</label><input id="header-search-input" type="search" placeholder="Buscar productos"><button type="submit">Buscar</button></form>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"><a href="../index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="catalogo.html?tipo=digital">Digitales</a><a href="catalogo.html?tipo=physical">Físicos</a></nav>
+  </header>
+  <main id="main">
+    <div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / Carrito</div><h1>Tu carrito</h1></div>
+    <div class="cart-layout">
+      <div id="cart-items" aria-live="polite"></div>
+      <aside class="order-summary" aria-label="Resumen del carrito">
+        <h2>Resumen del pedido</h2>
+        <div class="summary-row"><span>Subtotal</span><strong data-subtotal>$0</strong></div>
+        <div class="summary-row"><span>Descuento</span><strong data-discount>$0</strong></div>
+        <div class="summary-row"><span>Envío</span><strong data-shipping>$0</strong></div>
+        <div class="summary-row total"><span>Total demostrativo</span><strong data-total>$0</strong></div>
+        <a class="button button-primary" href="checkout.html">Continuar</a>
+        <p class="demo-disclaimer">No se crea un pedido real ni se procesa un pago.</p>
+      </aside>
+    </div>
+  </main>
+  <script src="../script.js"></script>
+</body>
+</html>

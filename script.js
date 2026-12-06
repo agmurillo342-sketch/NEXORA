@@ -7,7 +7,37 @@ const demoProducts = [
   { id:"demo-mobile-1", name:"Soporte móvil ajustable", category:"Telefonía", type:"physical", price:249, featured:false, new:true, availability:"Agotado", description:"Ejemplo de una variante de telefonía sin existencia confirmada." }
 ];
 
+const ROUTES = {
+  home: "/index.html",
+  catalog: "/pages/catalogo.html",
+  product: "/pages/producto.html",
+  cart: "/pages/carrito.html",
+  checkout: "/pages/checkout.html",
+  information: "/pages/informacion.html"
+};
+
 const money = value => new Intl.NumberFormat("es-MX", { style:"currency", currency:"MXN" }).format(value);
+
+function routeUrl(route, params = {}) {
+  const url = new URL(ROUTES[route], window.location.origin);
+  Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, value));
+  return `${url.pathname}${url.search}`;
+}
+
+function canAddToCart(product) {
+  return product && product.availability !== "Agotado" && product.availability !== "Próximamente";
+}
+
+function availabilityDescription(product) {
+  const notes = {
+    "Inventario disponible":"Disponible (demo; inventario no confirmado)",
+    "Bajo pedido":"Bajo pedido (demo; operación no configurada)",
+    "Agotado":"Agotado (demostración)",
+    "Próximamente":"Próximamente (demostración)",
+    "Entrega digital":"Digital (demo; entrega no configurada)"
+  };
+  return notes[product.availability] || "Estado de demostración";
+}
 
 function getCart() {
   try { return JSON.parse(localStorage.getItem("nexora-cart") || "[]"); }
@@ -28,6 +58,10 @@ function updateCartCount() {
 function addToCart(id) {
   const product = demoProducts.find(item => item.id === id);
   if (!product) return;
+  if (!canAddToCart(product)) {
+    announce(`${product.name}: ${product.availability.toLowerCase()}. No se puede agregar.`);
+    return;
+  }
   const cart = getCart();
   const existing = cart.find(item => item.id === id);
   if (existing) existing.quantity += 1;
@@ -42,7 +76,6 @@ function announce(message) {
     region = document.createElement("div");
     region.className = "live-region";
     region.setAttribute("aria-live","polite");
-    region.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;padding:12px 18px;border-radius:8px;background:#111827;color:white;font-size:13px";
     document.body.appendChild(region);
   }
   region.textContent = message;
@@ -50,9 +83,13 @@ function announce(message) {
   region.hideTimer = setTimeout(() => region.remove(), 2600);
 }
 
-function productCard(product, base="../") {
+function productCard(product) {
+  const productUrl = routeUrl("product", { id:product.id });
+  const availability = canAddToCart(product)
+    ? `<button class="quick-add" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">+</button>`
+    : `<span class="unavailable-label">${product.availability}</span>`;
   return `<article class="product-card">
-    <a href="${base}pages/producto.html?id=${encodeURIComponent(product.id)}" aria-label="Ver ${product.name}">
+    <a href="${productUrl}" aria-label="Ver ficha de ${product.name}">
       <div class="product-media ${product.type === "digital" ? "digital" : ""}">
         <span class="demo-tag">Demostración</span>
         <div class="product-art" aria-hidden="true"></div>
@@ -60,8 +97,9 @@ function productCard(product, base="../") {
     </a>
     <div class="product-info">
       <span class="product-type">${product.type === "digital" ? "Producto digital" : "Producto físico"} · ${product.category}</span>
-      <h3><a href="${base}pages/producto.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h3>
-      <div class="product-meta"><span class="price">${money(product.price)}</span><button class="quick-add" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">+</button></div>
+      <h3><a href="${productUrl}">${product.name}</a></h3>
+      <p class="availability-state">${availabilityDescription(product)}</p>
+      <div class="product-meta"><span class="price">${money(product.price)}</span>${availability}</div>
     </div>
   </article>`;
 }
@@ -74,22 +112,35 @@ function initHeader() {
     if (search.classList.contains("open")) search.querySelector("input").focus();
   });
   search?.addEventListener("submit", event => {
-    event.preventEvent?.();
     event.preventDefault();
     const value = search.querySelector("input").value.trim();
-    const catalog = document.querySelector("body[data-page='catalog']") ? "catalogo.html" : "pages/catalogo.html";
-    window.location.href = `${catalog}?q=${encodeURIComponent(value)}`;
+    window.location.href = routeUrl("catalog", { q:value });
   });
   const menu = document.querySelector(".menu-button");
   const mobileNav = document.querySelector(".mobile-nav");
-  menu?.addEventListener("click", () => {
-    const open = menu.getAttribute("aria-expanded") === "true";
-    menu.setAttribute("aria-expanded", String(!open));
-    mobileNav.classList.toggle("open", !open);
-    document.body.classList.toggle("menu-open", !open);
+  const setMenuOpen = (open, restoreFocus = false) => {
+    if (!menu || !mobileNav) return;
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    mobileNav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    if (restoreFocus) menu.focus();
+  };
+  menu?.addEventListener("click", () => setMenuOpen(menu.getAttribute("aria-expanded") !== "true"));
+  mobileNav?.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu?.getAttribute("aria-expanded") === "true") setMenuOpen(false, true);
   });
   document.addEventListener("click", event => {
-    const button = event.target.closest("[data-add]");
+    if (menu?.getAttribute("aria-expanded") === "true" && !event.target.closest(".site-header")) setMenuOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 980) setMenuOpen(false);
+  });
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-add]:not(:disabled)");
     if (button) addToCart(button.dataset.add);
   });
   updateCartCount();
@@ -103,10 +154,10 @@ function initHome() {
     ["Audio","05"],["Accesorios","06"],["Productos digitales","07"],["Otras categorías","08"]
   ];
   categoryGrid.innerHTML = categories.map(([name, number]) =>
-    `<a class="category-card" href="pages/catalogo.html?categoria=${encodeURIComponent(name)}"><span>${number}</span><strong>${name}</strong></a>`
+    `<a class="category-card" href="${routeUrl("catalog", { categoria:name })}"><span aria-hidden="true">${number}</span><strong>${name}</strong></a>`
   ).join("");
-  document.querySelector("#featured-products").innerHTML = demoProducts.filter(p => p.featured).slice(0,4).map(p => productCard(p,"")).join("");
-  document.querySelector("#new-products").innerHTML = demoProducts.filter(p => p.new).slice(0,4).map(p => productCard(p,"")).join("");
+  document.querySelector("#featured-products").innerHTML = demoProducts.filter(p => p.featured).slice(0,4).map(productCard).join("");
+  document.querySelector("#new-products").innerHTML = demoProducts.filter(p => p.new).slice(0,4).map(productCard).join("");
 }
 
 function initCatalog() {
@@ -116,6 +167,9 @@ function initCatalog() {
   const grid = document.querySelector("#catalog-results");
   const sort = document.querySelector("#catalog-sort");
   const category = document.querySelector("#category-filter");
+  const filters = document.querySelector("#filters-panel");
+  const filterToggle = document.querySelector(".filter-toggle");
+  const filterClose = document.querySelector(".filter-close");
   searchInput.value = params.get("q") || "";
   if (params.get("categoria")) category.value = params.get("categoria");
 
@@ -135,13 +189,30 @@ function initCatalog() {
       return direction === "desc" ? (b.new===true)-(a.new===true) : (a.new===true)-(b.new===true);
     });
     document.querySelector("#result-count").textContent = `${items.length} resultados`;
-    grid.innerHTML = items.length ? items.map(p => productCard(p,"")).join("") :
+    grid.innerHTML = items.length ? items.map(productCard).join("") :
       `<div class="empty-state"><div><h2>Sin resultados</h2><p>Prueba con otra búsqueda o categoría.</p></div></div>`;
   }
+  const setFiltersOpen = open => {
+    filters.classList.toggle("open", open);
+    filterToggle.setAttribute("aria-expanded", String(open));
+    if (open) filters.querySelector("input, select").focus();
+    else filterToggle.focus();
+  };
+  filterToggle.addEventListener("click", () => setFiltersOpen(filterToggle.getAttribute("aria-expanded") !== "true"));
+  filterClose.addEventListener("click", () => setFiltersOpen(false));
   searchInput.addEventListener("input", render);
   sort.addEventListener("change", render);
   category.addEventListener("change", render);
   document.querySelectorAll(".filters input").forEach(input => input.addEventListener("change", render));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && filterToggle.getAttribute("aria-expanded") === "true") setFiltersOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 680 && filterToggle.getAttribute("aria-expanded") === "true") {
+      filters.classList.remove("open");
+      filterToggle.setAttribute("aria-expanded", "false");
+    }
+  });
   const urlType = params.get("tipo");
   if (urlType) {
     const typeInput = document.querySelector(`input[name="type"][value="${urlType === "physical" ? "physical" : "digital"}"]`);
@@ -157,10 +228,19 @@ function initProduct() {
   document.querySelector("[data-product-title]").textContent = product.name;
   document.querySelector("[data-product-price]").textContent = money(product.price);
   document.querySelector("[data-product-category]").textContent = product.category;
+  document.querySelector("[data-product-breadcrumb-category]").textContent = product.category;
   document.querySelector("[data-product-type]").textContent = product.type === "digital" ? "Producto digital" : "Producto físico";
   document.querySelector("[data-product-description]").textContent = product.description;
-  document.querySelector("[data-product-availability]").textContent = product.availability;
-  document.querySelector("[data-add-product]").dataset.add = product.id;
+  document.querySelector("[data-product-availability]").textContent = availabilityDescription(product);
+  const addButton = document.querySelector("[data-add-product]");
+  addButton.dataset.add = product.id;
+  addButton.disabled = !canAddToCart(product);
+  addButton.textContent = canAddToCart(product) ? "Agregar al carrito" : product.availability;
+  addButton.setAttribute("aria-label", canAddToCart(product)
+    ? `Agregar ${product.name} al carrito`
+    : `${product.name}: ${product.availability}; no disponible para agregar`);
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = `${product.name}, ficha de demostración. ${product.description}`;
   document.title = `${product.name} — Marca Temporal`;
 }
 
@@ -170,7 +250,7 @@ function initCart() {
   function render() {
     const cart = getCart();
     if (!cart.length) {
-      container.innerHTML = `<div class="empty-state"><div><h2>Tu carrito está vacío</h2><p><a class="button button-primary" href="catalogo.html">Explorar catálogo</a></p></div></div>`;
+      container.innerHTML = `<div class="empty-state"><div><h2>Tu carrito está vacío</h2><p><a class="button button-primary" href="${ROUTES.catalog}">Explorar catálogo</a></p></div></div>`;
       updateSummary([]);
       return;
     }

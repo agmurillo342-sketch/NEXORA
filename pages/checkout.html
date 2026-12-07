@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Prepara un borrador local de solicitud NEXORA. El pago SPEI y el envío de solicitudes todavía no están conectados a un sistema real.">
-  <title>Preparar solicitud — NEXORA</title>
+  <meta name="description" content="Completa tus datos de entrega para continuar con tu compra en NEXORA.">
+  <title>Datos de entrega — NEXORA</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body data-page="checkout">
@@ -27,18 +27,45 @@
     <div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / <a href="carrito.html">Solicitud</a> / Preparar</div><h1>Revisar tu solicitud</h1></div>
     <div class="checkout-layout">
       <section class="request-flow" aria-labelledby="request-flow-title">
-        <h2 id="request-flow-title">Cómo continúa</h2>
-        <ol class="spei-steps">
-          <li><strong>Revisión</strong><span>Confirma aquí las soluciones que quieres consultar. NEXORA tendría que revisar manualmente el alcance y el precio.</span></li>
-          <li><strong>Instrucciones SPEI</strong><span>Se proporcionarían después de confirmar la solicitud. No hay datos bancarios publicados ni un proceso de pago conectado.</span></li>
-          <li><strong>Verificación manual</strong><span>Una transferencia no se considera pagada hasta que NEXORA la revise y confirme.</span></li>
-          <li><strong>Inicio o entrega</strong><span>El servicio comenzaría o la plantilla se entregaría únicamente después de confirmar el pago.</span></li>
-        </ol>
+        <h2 id="request-flow-title">Datos de entrega</h2>
+        <p class="page-intro checkout-lead">Completa tus datos para revisar disponibilidad y continuar con la compra.</p>
         <form id="checkout-form">
-          <p class="checkout-disabled">Esta versión no tiene backend. El borrador se guarda solo en este navegador; no se envía a NEXORA ni se crea un pedido real.</p>
-          <button class="button button-primary" type="submit">Guardar borrador pendiente</button>
+          <fieldset class="checkout-fieldset">
+            <legend>¿A dónde enviamos tu pedido?</legend>
+            <div class="form-grid">
+              <label>Calle<input name="street" required autocomplete="street-address"></label>
+              <label>Número <span class="field-hint">(déjalo vacío si no tienes)</span><input name="number" autocomplete="address-line2"></label>
+              <label>Código postal<input id="postal-code" name="postalCode" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+              <p id="postal-status" class="field-status" aria-live="polite"></p>
+              <label>Estado<select id="checkout-state" name="state" required autocomplete="address-level1"><option value="">Selecciona un estado</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select></label>
+              <label>Municipio / alcaldía<input id="checkout-municipality" name="municipality" required autocomplete="address-level2"></label>
+              <label>Localidad / ciudad<input id="checkout-locality" name="locality" required autocomplete="address-level2"></label>
+              <label>Colonia<input id="checkout-colony" name="colony" required list="colony-options" autocomplete="address-line2" placeholder="Colonia o asentamiento"><datalist id="colony-options"></datalist></label>
+            </div>
+          </fieldset>
+          <fieldset class="checkout-fieldset">
+            <legend>Datos de contacto</legend>
+            <div class="form-grid">
+              <label>Nombre<input name="firstName" required autocomplete="given-name"></label>
+              <label>Apellido<input name="lastName" required autocomplete="family-name"></label>
+              <label>Teléfono<input name="phone" required type="tel" inputmode="tel" autocomplete="tel"></label>
+              <label class="full-width">Indicaciones adicionales <span class="field-hint">(opcional)</span><textarea name="notes" rows="3" placeholder="Referencias, color o modelo que necesitas…"></textarea></label>
+            </div>
+          </fieldset>
+          <p class="checkout-disabled">Tus datos se guardan únicamente en este navegador en esta versión. No se envían a NEXORA hasta conectar un sistema de pedidos real.</p>
+          <button class="button button-primary checkout-submit" type="submit">Continuar compra</button>
         </form>
         <p id="request-status" class="request-status" aria-live="polite"></p>
+        <section class="transfer-steps" data-transfer-steps hidden aria-labelledby="transfer-title">
+          <h2 id="transfer-title">Continúa con tu transferencia</h2>
+          <ol class="spei-steps">
+            <li><strong>Revisa tu resumen</strong><span>Confirma que los productos y el importe referencial sean correctos.</span></li>
+            <li><strong>Realiza el depósito</strong><span>Deposita el total referencial a la cuenta indicada: <strong class="account-key">661180002921150998</strong>.</span></li>
+            <li><strong>Verificación manual</strong><span>Conserva tu comprobante. La transferencia y la disponibilidad se revisarán manualmente.</span></li>
+            <li><strong>Confirmación y entrega</strong><span>NEXORA confirmará tu pedido, el inventario y la entrega antes de finalizarlo.</span></li>
+          </ol>
+          <p class="manual-flow-note">Importante: esta página todavía no envía pedidos ni verifica transferencias automáticamente. No deposites hasta confirmar que los datos y la disponibilidad sean correctos con NEXORA.</p>
+        </section>
       </section>
       <aside class="order-summary" aria-label="Resumen de la solicitud">
         <h2>Resumen referencial</h2>

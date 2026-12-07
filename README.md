@@ -8,8 +8,13 @@ Sitio estático para presentar accesorios para celular, relojes y audífonos. Es
 - Micas para casi cualquier modelo a $149 MXN.
 - Reloj Curren 8291 negro a $769 MXN.
 - Audífonos CMF Buds 2a en naranja, negro y gris a $650 MXN.
+- Audífonos diadema QCY H3s en blanco y negro a $989 MXN.
+- Kit de cargador 1hora de 20W a $150 MXN.
+- Fundas de uso rudo a $199 MXN.
+- Powerbank Anker de 5000mAh y 22.5W a $499 MXN.
 - Catálogo con búsqueda, filtros por categoría y fichas individuales.
 - Botón para consultar disponibilidad y carrito local para preparar una solicitud.
+- Checkout con datos de entrega, autocompletado postal por CP y pasos de transferencia posteriores.
 - Borrador de solicitud guardado únicamente en el navegador; no se envía a NEXORA ni crea un pedido real.
 - Pagos automáticos, backend, autenticación e inventario no están conectados.
 - SPEI se plantea como proceso manual. No se muestran datos bancarios; cualquier instrucción requerirá confirmación previa y verificación manual.

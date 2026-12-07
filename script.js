@@ -1,5 +1,36 @@
 const catalogItems = [
   {
+    id:"fundas-personalizadas", name:"Fundas personalizadas para celular", category:"Accesorios para celular", type:"product", price:369, featured:true, new:false,
+    availability:"Consultar disponibilidad", cardText:"Funda personalizada compatible con casi cualquier modelo de teléfono.",
+    description:"Funda personalizada para proteger y darle un estilo único a tu teléfono. Consulta la disponibilidad para tu modelo antes de solicitarla.",
+    features:["Personalización de diseño","Compatibilidad con casi cualquier modelo","Consulta de modelo antes de confirmar","Precio por pieza: $369 MXN"],
+    delivery:"Tiempo de entrega y opciones de personalización por confirmar según el modelo y diseño.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por funda; el modelo, acabado y disponibilidad se confirman antes de cualquier pago."
+  },
+  {
+    id:"mica-telefono", name:"Mica para teléfono", category:"Accesorios para celular", type:"product", price:149, featured:true, new:false,
+    availability:"Consultar disponibilidad", cardText:"Mica para casi cualquier modelo de teléfono; confirma compatibilidad antes de solicitar.",
+    description:"Mica protectora para la pantalla de tu teléfono. Consulta la disponibilidad indicando marca y modelo del equipo.",
+    features:["Compatible con casi cualquier modelo","Protección para pantalla","Consulta de compatibilidad","Precio por pieza: $149 MXN"],
+    delivery:"Disponibilidad y aplicación por confirmar según el modelo.", fulfillment:"Producto físico. La compatibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por mica; la compatibilidad depende del modelo exacto."
+  },
+  {
+    id:"curren-8291-negro", name:"Reloj Curren 8291", category:"Relojes", type:"product", price:769, featured:true, new:true,
+    availability:"Consultar disponibilidad", cardText:"Reloj análogo Curren 8291 con cronógrafo, correa negra y movimiento de cuarzo.",
+    description:"El Curren 8291 combina un diseño deportivo y elegante con esfera grande, movimiento análogo de cuarzo y función de cronógrafo. Cuenta con correa negra tipo cuero, caja metálica y resistencia básica al agua para salpicaduras y lluvia ligera; no está diseñado para nadar o bucear.",
+    features:["Marca Curren · modelo 8291","Color disponible: negro","Movimiento análogo de cuarzo","Cronógrafo y calendario según versión","Correa negra tipo cuero","Resistencia básica al agua: 3 ATM / 30 m","Precio: $769 MXN"],
+    delivery:"Entrega por confirmar según disponibilidad de inventario.", fulfillment:"Producto físico. Solo hay color negro disponible; la existencia se confirma manualmente.", priceNote:"Precio publicado para el modelo negro; características menores pueden variar según la versión comercial."
+  },
+  {
+    id:"cmf-buds-2a", name:"Audífonos CMF Buds 2a", category:"Audio", type:"product", price:650, featured:true, new:true,
+    availability:"Consultar disponibilidad", cardText:"Audífonos CMF Buds 2a disponibles en naranja, negro y gris.",
+    description:"Audífonos inalámbricos CMF Buds 2a para escuchar música, llamadas y contenido diario. Consulta la disponibilidad del color que prefieras antes de solicitar.",
+    features:["Modelo CMF Buds 2a","Colores: naranja, negro y gris","Conexión inalámbrica","Consulta de color antes de confirmar","Precio: $650 MXN"],
+    delivery:"Entrega y color disponibles por confirmar.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por par; el color y la existencia se confirman antes de cualquier pago."
+  }
+];
+/* Legacy catalog entries removed: NEXORA now presents physical products. */
+/*
+  {
     id:"web-esencial",
     name:"Página web Esencial",
     category:"Páginas web para negocios",
@@ -66,12 +97,12 @@ const catalogItems = [
     fulfillment:"Producto digital. No hay una descarga automática configurada.",
     priceNote:"Precio publicado para la plantilla; disponibilidad y detalles finales sujetos a confirmación."
   }
-];
+]; */
 
 const catalogCategories = [
-  { name:"Páginas web para negocios", number:"01", type:"service" },
-  { name:"Plantillas de menús", number:"02", type:"digital" },
-  { name:"Recursos digitales para emprendedores", number:"03", type:"digital" }
+  { name:"Accesorios para celular", number:"01", type:"product" },
+  { name:"Relojes", number:"02", type:"product" },
+  { name:"Audio", number:"03", type:"product" }
 ];
 
 const ROUTES = {
@@ -96,7 +127,7 @@ function canAddToCart(product) {
 }
 
 function productTypeLabel(product) {
-  return product.type === "service" ? "Servicio web personalizado" : "Producto digital";
+  return product.type === "service" ? "Servicio web personalizado" : "Producto físico";
 }
 
 function priceText(product) {
@@ -106,7 +137,7 @@ function priceText(product) {
 
 function availabilityDescription(product) {
   if (product.type === "service") return "Solicitud y alcance sujetos a confirmación manual.";
-  return "Producto digital editable; entrega posterior a la revisión manual del pago.";
+  return "Disponibilidad y compatibilidad sujetas a confirmación manual.";
 }
 
 function getCart() {
@@ -172,7 +203,7 @@ function productCard(product) {
   const action = product.type === "service"
     ? `<a class="button button-outline service-card-cta" href="${productUrl}">Ver plan y solicitar</a>`
     : canAddToCart(product)
-      ? `<button class="quick-add" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} a tu solicitud">+</button>`
+      ? `<button class="button button-outline product-card-cta" type="button" data-add="${product.id}" aria-label="Consultar disponibilidad de ${product.name}">Consultar disponibilidad</button>`
       : `<span class="unavailable-label">${product.availability}</span>`;
   const maintenance = product.maintenance
     ? `<p class="maintenance-summary">Mantenimiento: ${money(product.maintenance)} MXN/mes</p>`
@@ -189,8 +220,9 @@ function productCard(product) {
       <p class="product-card-copy">${product.cardText}</p>
       ${maintenance}
       <p class="availability-state">${availabilityDescription(product)}</p>
-      <div class="product-meta"><span class="price">${priceText(product)}</span>${product.type === "digital" ? action : ""}</div>
+      <div class="product-meta"><span class="price">${priceText(product)}</span></div>
       ${product.type === "service" ? action : ""}
+      ${product.type !== "service" ? action : ""}
     </div>
   </article>`;
 }
@@ -338,15 +370,15 @@ function initProduct() {
   const addButton = document.querySelector("[data-add-product]");
   addButton.dataset.add = product.id;
   addButton.disabled = !canAddToCart(product);
-  addButton.textContent = product.type === "service" ? "Agregar a mi solicitud" : "Agregar al carrito";
+  addButton.textContent = product.type === "service" ? "Agregar a mi solicitud" : "Consultar disponibilidad";
   addButton.setAttribute("aria-label", product.type === "service"
     ? `Agregar ${product.name} a mi solicitud`
-    : `Agregar ${product.name} al carrito`);
+    : `Consultar disponibilidad de ${product.name}`);
   const illustration = document.querySelector("[data-product-illustration]");
   illustration.classList.add(product.type);
   illustration.setAttribute(
     "aria-label",
-    product.type === "service" ? "Ilustración de una página web para negocio" : "Ilustración de una plantilla de menú editable"
+    product.type === "service" ? "Ilustración de una página web para negocio" : "Ilustración de un producto físico"
   );
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = `${product.name} de NEXORA: ${product.description}`;
@@ -386,11 +418,11 @@ function initCart() {
   }
   function updateSummary(cart, subtotal) {
     const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
-    document.querySelector("[data-subtotal]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
-    document.querySelector("[data-total]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
+    document.querySelector("[data-subtotal]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
+    document.querySelector("[data-total]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
     document.querySelector("[data-cart-estimate]").textContent = includesService
       ? "Importe referencial: los servicios se cotizan según el alcance. Mantenimiento mensual se confirma por plan."
-      : "Importe referencial de productos digitales; disponibilidad y precio sujetos a confirmación.";
+      : "Importe referencial de productos; disponibilidad, modelo, color y entrega sujetos a confirmación.";
   }
   container.addEventListener("click", event => {
     const itemElement = event.target.closest("[data-cart-id]");
@@ -420,7 +452,7 @@ function initCheckout() {
   },0);
   const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
   document.querySelector("[data-checkout-count]").textContent = `${count} artículo${count === 1 ? "" : "s"}`;
-  document.querySelector("[data-checkout-total]").textContent = priceText({ type:includesService ? "service" : "digital", price:subtotal });
+  document.querySelector("[data-checkout-total]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
   document.querySelector("[data-checkout-items]").innerHTML = cart.length
     ? cart.map(item => {
       const product = catalogItems.find(entry => entry.id === item.id);
@@ -458,3 +490,4 @@ document.addEventListener("DOMContentLoaded", () => {
   initCart();
   initCheckout();
 });
+

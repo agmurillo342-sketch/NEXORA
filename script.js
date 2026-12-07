@@ -210,7 +210,7 @@ function productCard(product) {
     : "";
   return `<article class="product-card">
     <a href="${productUrl}" aria-label="Ver detalles de ${product.name}">
-      <div class="product-media ${product.type}" role="img" aria-label="Ilustración de ${productTypeLabel(product).toLowerCase()}">
+      <div class="product-media ${product.type} product-${product.id}" role="img" aria-label="Ilustración de ${productTypeLabel(product).toLowerCase()}">
         <span class="product-art" aria-hidden="true"></span>
       </div>
     </a>
@@ -376,6 +376,7 @@ function initProduct() {
     : `Consultar disponibilidad de ${product.name}`);
   const illustration = document.querySelector("[data-product-illustration]");
   illustration.classList.add(product.type);
+  illustration.classList.add(`product-${product.id}`);
   illustration.setAttribute(
     "aria-label",
     product.type === "service" ? "Ilustración de una página web para negocio" : "Ilustración de un producto físico"

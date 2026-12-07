@@ -1,9 +1,9 @@
 const catalogItems = [
   {
     id:"fundas-personalizadas", name:"Fundas personalizadas para celular", category:"Accesorios para celular", type:"product", price:369, featured:true, new:false,
-    availability:"Consultar disponibilidad", cardText:"Funda personalizada compatible con casi cualquier modelo de teléfono.",
+    availability:"Consultar disponibilidad", cardText:"Funda personalizada compatible con cualquier modelo de teléfono.",
     description:"Funda personalizada para proteger y darle un estilo único a tu teléfono. Consulta la disponibilidad para tu modelo antes de solicitarla.",
-    features:["Personalización de diseño","Compatibilidad con casi cualquier modelo","Consulta de modelo antes de confirmar","Precio por pieza: $369 MXN"],
+    features:["Personalización de diseño","Compatibilidad con cualquier modelo","Consulta de modelo antes de confirmar","Precio por pieza: $369 MXN"],
     delivery:"Tiempo de entrega y opciones de personalización por confirmar según el modelo y diseño.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por funda; el modelo, acabado y disponibilidad se confirman antes de cualquier pago."
   },
   {

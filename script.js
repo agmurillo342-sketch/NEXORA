@@ -7,25 +7,53 @@ const catalogItems = [
     delivery:"Tiempo de entrega y opciones de personalización por confirmar según el modelo y diseño.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por funda; el modelo, acabado y disponibilidad se confirman antes de cualquier pago."
   },
   {
-    id:"mica-telefono", name:"Mica para teléfono", category:"Accesorios para celular", type:"product", price:149, featured:true, new:false,
+    id:"mica-telefono", name:"Mica para teléfono", category:"Accesorios para celular", type:"product", price:149, featured:false, new:false,
     availability:"Consultar disponibilidad", cardText:"Mica para casi cualquier modelo de teléfono; confirma compatibilidad antes de solicitar.",
     description:"Mica protectora para la pantalla de tu teléfono. Consulta la disponibilidad indicando marca y modelo del equipo.",
     features:["Compatible con casi cualquier modelo","Protección para pantalla","Consulta de compatibilidad","Precio por pieza: $149 MXN"],
     delivery:"Disponibilidad y aplicación por confirmar según el modelo.", fulfillment:"Producto físico. La compatibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por mica; la compatibilidad depende del modelo exacto."
   },
   {
-    id:"curren-8291-negro", name:"Reloj Curren 8291", category:"Relojes", type:"product", price:769, featured:true, new:true,
+    id:"curren-8291-negro", name:"Reloj Curren 8291", category:"Relojes", type:"product", price:769, featured:false, new:false,
     availability:"Consultar disponibilidad", cardText:"Reloj análogo Curren 8291 con cronógrafo, correa negra y movimiento de cuarzo.",
     description:"El Curren 8291 combina un diseño deportivo y elegante con esfera grande, movimiento análogo de cuarzo y función de cronógrafo. Cuenta con correa negra tipo cuero, caja metálica y resistencia básica al agua para salpicaduras y lluvia ligera; no está diseñado para nadar o bucear.",
     features:["Marca Curren · modelo 8291","Color disponible: negro","Movimiento análogo de cuarzo","Cronógrafo y calendario según versión","Correa negra tipo cuero","Resistencia básica al agua: 3 ATM / 30 m","Precio: $769 MXN"],
     delivery:"Entrega por confirmar según disponibilidad de inventario.", fulfillment:"Producto físico. Solo hay color negro disponible; la existencia se confirma manualmente.", priceNote:"Precio publicado para el modelo negro; características menores pueden variar según la versión comercial."
   },
   {
-    id:"cmf-buds-2a", name:"Audífonos CMF Buds 2a", category:"Audio", type:"product", price:650, featured:true, new:true,
+    id:"cmf-buds-2a", name:"Audífonos CMF Buds 2a", category:"Audio", type:"product", price:650, featured:false, new:false,
     availability:"Consultar disponibilidad", cardText:"Audífonos CMF Buds 2a disponibles en naranja, negro y gris.",
     description:"Audífonos inalámbricos CMF Buds 2a para escuchar música, llamadas y contenido diario. Consulta la disponibilidad del color que prefieras antes de solicitar.",
     features:["Modelo CMF Buds 2a","Colores: naranja, negro y gris","Conexión inalámbrica","Consulta de color antes de confirmar","Precio: $650 MXN"],
     delivery:"Entrega y color disponibles por confirmar.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por par; el color y la existencia se confirman antes de cualquier pago."
+  },
+  {
+    id:"qcy-h3s", name:"Audífonos diadema QCY H3s", category:"Audio", type:"product", price:989, featured:false, new:false,
+    availability:"Consultar disponibilidad", cardText:"Audífonos de diadema QCY H3s disponibles en blanco o negro.",
+    description:"Audífonos de diadema QCY H3s para disfrutar música, llamadas y contenido con comodidad. Consulta el color disponible antes de solicitar.",
+    features:["Modelo QCY H3s","Colores: blanco y negro","Diseño de diadema","Consulta de color antes de confirmar","Precio: $989 MXN"],
+    delivery:"Entrega y color disponibles por confirmar.", fulfillment:"Producto físico. La existencia se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por par; el color y la existencia se confirman antes de cualquier pago."
+  },
+  {
+    id:"cargador-1hora-20w", name:"Cargador 1hora 20W", category:"Cargadores", type:"product", price:150, featured:false, new:false,
+    availability:"Consultar disponibilidad", cardText:"Kit de cubo de carga 1hora con cable de 20W.",
+    description:"Kit de carga de la marca 1hora con cubo y cable de 20W para cargar dispositivos compatibles. Consulta la disponibilidad antes de solicitar.",
+    features:["Marca 1hora","Kit: cubo de carga + cable","Potencia de 20W","Consulta de compatibilidad","Precio: $150 MXN"],
+    delivery:"Entrega por confirmar según disponibilidad.", fulfillment:"Producto físico. La compatibilidad del cable y la existencia se revisan manualmente.", priceNote:"Precio de referencia por kit; confirma el tipo de conexión que necesitas antes de pagar."
+  },
+  {
+    id:"fundas-uso-rudo", name:"Fundas de uso rudo", category:"Accesorios para celular", type:"product", price:199, featured:false, new:false,
+    availability:"Consultar disponibilidad", cardText:"Protección reforzada para casi cualquier modelo de teléfono.",
+    description:"Funda de uso rudo con protección reforzada para el uso diario. Disponible para casi cualquier modelo; consulta la compatibilidad antes de solicitar.",
+    features:["Protección reforzada","Compatible con casi cualquier modelo","Consulta de compatibilidad","Precio por pieza: $199 MXN"],
+    delivery:"Modelo y entrega por confirmar.", fulfillment:"Producto físico. La compatibilidad y existencia se revisan manualmente antes de confirmar.", priceNote:"Precio de referencia por funda; el modelo exacto y disponibilidad se confirman antes de cualquier pago."
+  },
+  {
+    id:"powerbank-anker-5000", name:"Powerbank Anker 5000mAh", category:"Cargadores", type:"product", price:499, featured:false, new:false,
+    availability:"Consultar disponibilidad", cardText:"Batería portátil Anker de 5000mAh y salida de hasta 22.5W.",
+    description:"Powerbank Anker de 5000mAh con potencia de hasta 22.5W para llevar carga adicional contigo. Consulta la disponibilidad antes de solicitar.",
+    features:["Marca Anker","Capacidad: 5000mAh","Potencia: hasta 22.5W","Batería portátil","Precio: $499 MXN"],
+    delivery:"Entrega por confirmar según disponibilidad.", fulfillment:"Producto físico. La existencia y compatibilidad de carga se revisan manualmente.", priceNote:"Precio de referencia por pieza; las especificaciones pueden variar según la versión comercial exacta."
   }
 ];
 /* Legacy catalog entries removed: NEXORA now presents physical products. */
@@ -102,7 +130,8 @@ const catalogItems = [
 const catalogCategories = [
   { name:"Accesorios para celular", number:"01", type:"product" },
   { name:"Relojes", number:"02", type:"product" },
-  { name:"Audio", number:"03", type:"product" }
+  { name:"Audio", number:"03", type:"product" },
+  { name:"Cargadores", number:"04", type:"product" }
 ];
 
 const ROUTES = {
@@ -442,6 +471,51 @@ function initCart() {
   render();
 }
 
+function normalizeText(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function initPostalLookup() {
+  const input = document.querySelector("#postal-code");
+  if (!input) return;
+  const state = document.querySelector("#checkout-state");
+  const municipality = document.querySelector("#checkout-municipality");
+  const locality = document.querySelector("#checkout-locality");
+  const colony = document.querySelector("#checkout-colony");
+  const colonyOptions = document.querySelector("#colony-options");
+  const status = document.querySelector("#postal-status");
+  let lastLookup = "";
+  async function lookup() {
+    const postalCode = input.value.trim();
+    if (!/^\d{5}$/.test(postalCode) || postalCode === lastLookup) return;
+    lastLookup = postalCode;
+    status.textContent = "Buscando colonia y municipio…";
+    try {
+      const response = await fetch(`https://sepomex.kurenn.dev/api/v1/zip_codes?zip_code=${postalCode}&per_page=200`, { headers:{ Accept:"application/json" } });
+      if (!response.ok) throw new Error("postal lookup failed");
+      const payload = await response.json();
+      const records = payload?.data?.postcodes || payload?.postcodes || payload?.zip_codes || [];
+      if (!records.length) throw new Error("postal code not found");
+      const first = records[0];
+      const stateOption = [...state.options].find(option => normalizeText(option.value) === normalizeText(first.d_estado));
+      if (stateOption) state.value = stateOption.value;
+      municipality.value = first.d_mnpio || "";
+      locality.value = first.d_ciudad || first.d_asenta || "";
+      const colonies = [...new Set(records.map(record => record.d_asenta).filter(Boolean))];
+      colonyOptions.innerHTML = colonies.map(name => `<option value="${name.replace(/"/g, "&quot;")}"></option>`).join("");
+      if (colonies.length === 1) colony.value = colonies[0];
+      status.textContent = `${colonies.length} colonia${colonies.length === 1 ? "" : "s"} encontrada${colonies.length === 1 ? "" : "s"}. Verifica tu selección.`;
+      status.classList.add("field-status-success");
+    } catch {
+      status.textContent = "No encontramos ese CP automáticamente. Puedes completar los campos manualmente.";
+      status.classList.remove("field-status-success");
+    }
+  }
+  input.addEventListener("input", () => { if (input.value.trim().length < 5) { lastLookup = ""; status.textContent = ""; } });
+  input.addEventListener("blur", lookup);
+  input.addEventListener("change", lookup);
+}
+
 function initCheckout() {
   if (!document.body.matches("[data-page='checkout']")) return;
   const form = document.querySelector("#checkout-form");
@@ -459,26 +533,34 @@ function initCheckout() {
       const product = catalogItems.find(entry => entry.id === item.id);
       return product ? `<li><span>${product.name} × ${item.quantity}<small>${productTypeLabel(product)}</small></span><strong>${priceText({ type:product.type, price:product.price * item.quantity })}</strong></li>` : "";
     }).join("")
-    : "<li>Agrega una solución al carrito para preparar una solicitud.</li>";
+    : "<li>Agrega un producto al carrito para continuar.</li>";
+  initPostalLookup();
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!count) {
-      announce("Agrega una solución antes de preparar la solicitud.");
+      announce("Agrega un producto antes de continuar la compra.");
       return;
     }
+    if (!form.reportValidity()) return;
+    const formData = Object.fromEntries(new FormData(form).entries());
     const draft = {
-      status:"pendiente-local",
+      status:"datos-completos-pendiente-transferencia",
       createdAt:new Date().toISOString(),
-      items:cart.map(item => ({ id:item.id, quantity:item.quantity }))
+      items:cart.map(item => ({ id:item.id, quantity:item.quantity })),
+      customer:formData,
+      total:subtotal
     };
     try {
       localStorage.setItem("nexora-request-draft", JSON.stringify(draft));
       const status = document.querySelector("#request-status");
-      status.textContent = "Borrador pendiente guardado solo en este navegador. NEXORA no lo ha recibido; no es un pedido real.";
+      status.textContent = "Datos guardados en este navegador. Revisa las instrucciones de transferencia para continuar.";
       status.classList.add("request-saved");
-      announce("Borrador guardado localmente; no se envió a NEXORA.");
+      document.querySelector("[data-transfer-steps]").hidden = false;
+      document.querySelector("[data-transfer-steps]").scrollIntoView({ behavior:"smooth", block:"start" });
+      form.querySelector(".checkout-submit").disabled = true;
+      form.querySelector(".checkout-submit").textContent = "Datos guardados";
     } catch {
-      announce("No se pudo guardar el borrador en este navegador. No se envió ninguna solicitud.");
+      announce("No se pudieron guardar los datos en este navegador.");
     }
   });
 }

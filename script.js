@@ -203,7 +203,7 @@ function productCard(product) {
   const action = product.type === "service"
     ? `<a class="button button-outline service-card-cta" href="${productUrl}">Ver plan y solicitar</a>`
     : canAddToCart(product)
-      ? `<button class="button button-outline product-card-cta" type="button" data-add="${product.id}" aria-label="Consultar disponibilidad de ${product.name}">Consultar disponibilidad</button>`
+      ? `<button class="button button-outline product-card-cta" type="button" data-add="${product.id}" aria-label="Agregar ${product.name} al carrito">Agregar al carrito</button>`
       : `<span class="unavailable-label">${product.availability}</span>`;
   const maintenance = product.maintenance
     ? `<p class="maintenance-summary">Mantenimiento: ${money(product.maintenance)} MXN/mes</p>`
@@ -374,10 +374,10 @@ function initProduct() {
   const addButton = document.querySelector("[data-add-product]");
   addButton.dataset.add = product.id;
   addButton.disabled = !canAddToCart(product);
-  addButton.textContent = product.type === "service" ? "Agregar a mi solicitud" : "Consultar disponibilidad";
+  addButton.textContent = product.type === "service" ? "Agregar a mi solicitud" : "Agregar al carrito";
   addButton.setAttribute("aria-label", product.type === "service"
     ? `Agregar ${product.name} a mi solicitud`
-    : `Consultar disponibilidad de ${product.name}`);
+    : `Agregar ${product.name} al carrito`);
   const illustration = document.querySelector("[data-product-illustration]");
   illustration.classList.add(product.type);
   illustration.classList.add(`product-${product.id}`);
@@ -396,7 +396,7 @@ function initCart() {
   function render() {
     const cart = getCart();
     if (!cart.length) {
-      container.innerHTML = `<div class="empty-state"><div><h2>Tu solicitud está vacía</h2><p><a class="button button-primary" href="${ROUTES.catalog}">Ver soluciones</a></p></div></div>`;
+      container.innerHTML = `<div class="empty-state"><div><h2>Tu solicitud está vacía</h2><p>Agrega una funda o mica desde Productos.</p></div></div>`;
       updateSummary([], 0);
       return;
     }
@@ -423,12 +423,20 @@ function initCart() {
     updateSummary(cart, subtotal);
   }
   function updateSummary(cart, subtotal) {
-    const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
-    document.querySelector("[data-subtotal]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
-    document.querySelector("[data-total]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
-    document.querySelector("[data-cart-estimate]").textContent = includesService
-      ? "Importe referencial: los servicios se cotizan según el alcance. Mantenimiento mensual se confirma por plan."
-      : "Importe referencial de productos; disponibilidad, modelo, color y entrega sujetos a confirmación.";
+    document.querySelector("[data-subtotal]").textContent = priceText({ type:"product", price:subtotal });
+    document.querySelector("[data-total]").textContent = priceText({ type:"product", price:subtotal });
+    document.querySelector("[data-cart-estimate]").textContent = "Modelo y disponibilidad se revisan por WhatsApp.";
+    const whatsapp = document.querySelector("[data-cart-whatsapp]");
+    if (whatsapp) {
+      const message = cart.length
+        ? `Hola, quiero consultar disponibilidad en NEXORA: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} · modelo ${item.model} x${item.quantity}`).join(", ")}.`
+        : "Hola, quiero consultar disponibilidad en NEXORA.";
+      const url = new URL("https://wa.me/523345717093");
+      url.searchParams.set("text", message);
+      whatsapp.href = url.toString();
+      whatsapp.classList.toggle("is-disabled", !cart.length);
+      whatsapp.setAttribute("aria-disabled", String(!cart.length));
+    }
   }
   container.addEventListener("click", event => {
     const itemElement = event.target.closest("[data-cart-id]");

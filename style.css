@@ -296,4 +296,20 @@ body { background:#fff; color:#130b24; }
 .button-primary:hover { background:#6d28d9; }
 .invoice-whatsapp { background:#130b24; }
 .request-saved { background:#f0eaff; color:#3b1b69; }
+.hero { background:#130b24; color:#fff; }
+.hero h1 { color:#fff; }
+.hero h1 em { color:#c4b5fd; }
+.hero-lead, .hero-note { color:#e9e1f7; }
+.hero-note { border-color:#4b3a66; }
+.hero-visual { box-shadow:0 24px 60px rgba(0,0,0,.28); }
+.section-alt { background:#fff; color:#130b24; }
+.section-alt .section-heading h2 { color:#130b24; }
+.section-alt .eyebrow { color:#6d28d9; }
+.availability-cta { background:#130b24; }
+.availability-cta-inner { background:#1c1035; border-color:#3b2760; }
+.availability-cta h2 { color:#fff; }
+.availability-cta-copy { color:#e9e1f7; }
+.availability-cta .eyebrow { color:#c4b5fd; }
+.availability-cta-button { background:#000; color:#fff; }
+.availability-cta-button:hover { background:#6d28d9; }
 

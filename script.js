@@ -535,6 +535,16 @@ function initCheckout() {
     }).join("")
     : "<li>Agrega un producto al carrito para continuar.</li>";
   initPostalLookup();
+  const invoiceToggle = document.querySelector("#wants-invoice");
+  const invoiceFields = document.querySelector("#invoice-fields");
+  const invoiceInputs = invoiceFields ? [...invoiceFields.querySelectorAll("input, select, textarea")] : [];
+  const syncInvoiceFields = () => {
+    const enabled = Boolean(invoiceToggle?.checked);
+    if (invoiceFields) invoiceFields.hidden = !enabled;
+    invoiceInputs.forEach(input => { input.required = enabled; });
+  };
+  invoiceToggle?.addEventListener("change", syncInvoiceFields);
+  syncInvoiceFields();
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!count) {
@@ -560,6 +570,23 @@ function initCheckout() {
       document.querySelector("[data-transfer-steps]").scrollIntoView({ behavior:"smooth", block:"start" });
       form.querySelector(".checkout-submit").disabled = true;
       form.querySelector(".checkout-submit").textContent = "Datos guardados";
+      if (formData.wantsInvoice === "Sí") {
+        const message = [
+          "Hola, quiero solicitar factura para mi pedido de NEXORA.",
+          `Nombre del cliente: ${formData.invoiceName}`,
+          `Tipo de factura: ${formData.invoiceType}`,
+          `RFC: ${formData.invoiceRfc}`,
+          `Régimen fiscal: ${formData.invoiceRegime}`,
+          `Código postal fiscal: ${formData.invoicePostalCode}`,
+          `Dirección de facturación: ${formData.invoiceAddress}`,
+          `Pedido de referencia: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} x${item.quantity}`).join(", ")}`
+        ].join("\n");
+        const whatsappUrl = new URL("https://wa.me/523345717093");
+        whatsappUrl.searchParams.set("text", message);
+        const invoiceLink = document.querySelector("[data-invoice-whatsapp]");
+        invoiceLink.href = whatsappUrl.toString();
+        invoiceLink.hidden = false;
+      }
     } catch {
       announce("No se pudieron guardar los datos en este navegador.");
     }

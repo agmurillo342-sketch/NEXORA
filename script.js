@@ -548,6 +548,7 @@ function initCheckout() {
       createdAt:new Date().toISOString(),
       items:cart.map(item => ({ id:item.id, quantity:item.quantity })),
       customer:formData,
+      legal:{ consent:true, acceptedAt:new Date().toISOString(), version:"legal-pending-v1" },
       total:subtotal
     };
     try {

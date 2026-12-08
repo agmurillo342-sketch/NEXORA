@@ -9,11 +9,11 @@
 </head>
 <body data-page="checkout">
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <div class="announcement"><span>NEXORA</span> Pago SPEI y solicitudes en línea aún no configurados</div>
+  <div class="announcement"><span>NEXORA</span> Consulta disponibilidad por WhatsApp</div>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="NEXORA, inicio"><span class="brand-mark">N</span><span>NEXORA</span></a>
-      <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="catalogo.html?categoria=Accesorios+para+celular">Celulares</a><a href="catalogo.html?categoria=Audio">Audio</a><a href="catalogo.html">Productos</a></nav>
+      <nav class="main-nav" aria-label="Navegación principal"><a href="../index.html">Inicio</a><a href="catalogo.html">Productos</a><a href="informacion.html#contacto">Contacto</a></nav>
       <div class="header-actions">
         <button class="icon-button search-toggle" type="button" aria-label="Abrir búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg></button>
         <a class="icon-button" href="carrito.html" aria-label="Ver solicitud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H7"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg><span class="cart-count" data-cart-count>0</span></a>
@@ -21,7 +21,7 @@
       </div>
     </div>
     <form class="header-search" role="search"><label for="header-search-input">Buscar productos</label><input id="header-search-input" type="search" placeholder="Buscar productos"><button type="submit">Buscar</button></form>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"><a href="../index.html">Inicio</a><a href="catalogo.html?categoria=Accesorios+para+celular">Celulares</a><a href="catalogo.html?categoria=Audio">Audio</a><a href="catalogo.html">Todos los productos</a></nav>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil"><a href="../index.html">Inicio</a><a href="catalogo.html">Productos</a><a href="informacion.html#contacto">Contacto</a></nav>
   </header>
   <main id="main">
     <div class="page-header"><div class="breadcrumbs"><a href="../index.html">Inicio</a> / <a href="carrito.html">Solicitud</a> / Preparar</div><h1>Revisar tu solicitud</h1></div>
@@ -52,38 +52,12 @@
               <label class="full-width">Indicaciones adicionales <span class="field-hint">(opcional)</span><textarea name="notes" rows="3" placeholder="Referencias, color o modelo que necesitas…"></textarea></label>
             </div>
           </fieldset>
-          <fieldset class="checkout-fieldset invoice-choice">
-            <legend>¿Necesitas factura?</legend>
-            <label class="consent-check"><input id="wants-invoice" type="checkbox" name="wantsInvoice" value="Sí"><span>Sí, necesito factura para esta compra.</span></label>
-            <div id="invoice-fields" class="invoice-fields" hidden>
-              <p class="field-hint">Captura los datos fiscales que deben aparecer en la factura. NEXORA los recibirá por WhatsApp para revisar la solicitud.</p>
-              <div class="form-grid">
-                <label>Tipo de factura<select name="invoiceType"><option value="">Selecciona una opción</option><option>Persona física</option><option>Empresa / persona moral</option></select></label>
-                <label>RFC<input name="invoiceRfc" maxlength="13" autocomplete="off" placeholder="RFC del receptor"></label>
-                <label>Régimen fiscal<input name="invoiceRegime" autocomplete="off" placeholder="El que aparece en tu constancia fiscal"></label>
-                <label>Nombre completo o razón social<input name="invoiceName" autocomplete="organization"></label>
-                <label>Código postal fiscal<input name="invoicePostalCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
-                <label class="full-width">Dirección de facturación<textarea name="invoiceAddress" rows="2" placeholder="Calle, número, colonia, municipio, estado y código postal"></textarea></label>
-              </div>
-            </div>
-          </fieldset>
-          <label class="consent-check"><input type="checkbox" name="legalConsent" required><span>Confirmo que revisé el <a href="informacion.html#terminos" target="_blank" rel="noopener">aviso de términos de compra</a> y el <a href="informacion.html#privacidad" target="_blank" rel="noopener">aviso de privacidad</a>. Entiendo que la solicitud queda pendiente de disponibilidad y verificación manual.</span></label>
-          <p class="checkout-disabled">Tus datos se guardan únicamente en este navegador en esta versión. No se envían a NEXORA hasta conectar un sistema de pedidos real.</p>
-          <button class="button button-primary checkout-submit" type="submit">Continuar compra</button>
+          <label class="consent-check"><input type="checkbox" name="legalConsent" required><span>Confirmo que revisé el <a href="informacion.html#terminos" target="_blank" rel="noopener">aviso de términos de compra</a> y el <a href="informacion.html#privacidad" target="_blank" rel="noopener">aviso de privacidad</a>. Entiendo que la disponibilidad se confirmará por WhatsApp.</span></label>
+          <p class="checkout-disabled">Revisaremos la disponibilidad y compatibilidad por WhatsApp antes de confirmar tu solicitud.</p>
+          <button class="button button-primary checkout-submit" type="submit">Consultar disponibilidad por WhatsApp</button>
         </form>
         <p id="request-status" class="request-status" aria-live="polite"></p>
-        <section class="transfer-steps" data-transfer-steps hidden aria-labelledby="transfer-title">
-          <h2 id="transfer-title">Continúa con tu transferencia</h2>
-          <ol class="spei-steps">
-            <li><strong>Revisa tu resumen</strong><span>Confirma que los productos y el importe referencial sean correctos.</span></li>
-            <li><strong>Realiza el depósito</strong><span>Deposita el total referencial a la cuenta indicada: <strong class="account-key">661180002921150998</strong>.</span></li>
-            <li><strong>Verificación manual</strong><span>Conserva tu comprobante. La transferencia y la disponibilidad se revisarán manualmente.</span></li>
-            <li><strong>Confirmación y entrega</strong><span>NEXORA confirmará tu pedido, el inventario y la entrega antes de finalizarlo.</span></li>
-          </ol>
-          <p class="manual-flow-note">Importante: no deposites hasta confirmar que los datos y la disponibilidad sean correctos con NEXORA. Usa el botón para abrir WhatsApp y adjunta ahí tu comprobante de transferencia.</p>
-          <a class="button button-primary invoice-whatsapp" data-order-whatsapp hidden target="_blank" rel="noopener">Enviar pedido y comprobante por WhatsApp</a>
-          <a class="button button-secondary invoice-whatsapp" data-invoice-whatsapp hidden target="_blank" rel="noopener">Enviar datos de factura por WhatsApp</a>
-        </section>
+        <a class="button button-primary invoice-whatsapp" data-order-whatsapp hidden target="_blank" rel="noopener">Enviar solicitud por WhatsApp</a>
       </section>
       <aside class="order-summary" aria-label="Resumen de la solicitud">
         <h2>Resumen referencial</h2>

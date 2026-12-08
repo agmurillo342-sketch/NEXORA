@@ -213,6 +213,11 @@ img { display: block; max-width: 100%; }
 .product-media.product-cmf-buds-2a .product-art:after { content:""; position:absolute; width:28%; height:22%; left:36%; bottom:-18%; border-radius:50%; background:#222b3a; }
 .product-info h3 a:hover { color:var(--green-dark); }
 .product-card-cta { width:100%; margin-top:10px; border-color:#c8c3ff; color:#5143c7; }
+.model-field { display:grid; gap:7px; margin-top:12px; color:#4f5c70; font-size:12px; font-weight:800; }
+.model-field input { width:100%; min-height:42px; border:1px solid var(--line); border-radius:8px; padding:0 11px; background:#fff; color:var(--night); font-size:13px; font-weight:500; }
+.model-field input:focus { border-color:#6d5dfc; outline:3px solid rgba(109,93,252,.14); }
+.detail-model-field { margin:18px 0; }
+.cart-model { margin:7px 0 10px; color:#5143c7; font-size:12px; }
 .product-card-cta:hover { background:#f1efff; border-color:#6d5dfc; color:#5143c7; }
 .availability-state { color:#5143c7; font-weight:700; }
 .editorial-banner { background:linear-gradient(120deg,#101827,#26235a); }
@@ -246,14 +251,8 @@ body.home-page .section-alt { padding-top:42px; }
 .consent-check { display:flex; gap:10px; align-items:flex-start; margin:18px 0; color:#4f5c70; font-size:12px; line-height:1.55; }
 .consent-check input { flex:0 0 auto; margin-top:3px; accent-color:#6d5dfc; }
 .consent-check a { color:#5143c7; font-weight:800; text-decoration:underline; }
-.invoice-fields { margin-top:12px; padding:16px; border-radius:10px; background:#f7f7ff; }
-.invoice-fields[hidden] { display:none; }
-.invoice-fields .field-hint { display:block; margin-bottom:14px; font-size:12px; line-height:1.5; }
 .invoice-whatsapp { width:100%; margin-top:10px; text-align:center; }
 .checkout-submit { width:100%; }
-.transfer-steps { margin-top:28px; padding:26px; border:2px solid #6d5dfc; border-radius:14px; background:linear-gradient(145deg,#f6f4ff,#edfffb); scroll-margin-top:20px; }
-.transfer-steps[hidden] { display:none; }
-.transfer-steps h2 { margin:0 0 18px; color:#5143c7; font-size:22px; }
 .account-key { display:inline-block; padding:4px 8px; border-radius:5px; background:#101827; color:#fff; letter-spacing:.08em; }
 
 @media (max-width:680px) {

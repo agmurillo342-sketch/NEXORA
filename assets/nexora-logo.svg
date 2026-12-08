@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="title desc">
+  <title id="title">NEXORA</title>
+  <desc id="desc">Logotipo de NEXORA con una N protegida dentro de un escudo redondeado.</desc>
+  <defs>
+    <linearGradient id="mark" x1="12" y1="10" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c6cff"/>
+      <stop offset="1" stop-color="#20c8c4"/>
+    </linearGradient>
+  </defs>
+  <g aria-hidden="true">
+    <path d="M64 6 111 22v35c0 29-19 51-47 64C36 108 17 86 17 57V22L64 6Z" fill="url(#mark)"/>
+    <path d="M41 82V39h11l25 25V39h11v43H77L52 57v25H41Z" fill="#fff"/>
+    <path d="M64 6 111 22v35c0 29-19 51-47 64C36 108 17 86 17 57V22L64 6Z" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="3"/>
+  </g>
+  <text x="140" y="82" fill="#101827" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="800" letter-spacing="5">NEXORA</text>
+</svg>
+

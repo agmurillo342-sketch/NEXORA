@@ -52,6 +52,21 @@
               <label class="full-width">Indicaciones adicionales <span class="field-hint">(opcional)</span><textarea name="notes" rows="3" placeholder="Referencias, color o modelo que necesitas…"></textarea></label>
             </div>
           </fieldset>
+          <fieldset class="checkout-fieldset invoice-choice">
+            <legend>¿Necesitas factura?</legend>
+            <label class="consent-check"><input id="wants-invoice" type="checkbox" name="wantsInvoice" value="Sí"><span>Sí, necesito factura para esta compra.</span></label>
+            <div id="invoice-fields" class="invoice-fields" hidden>
+              <p class="field-hint">Captura los datos fiscales que deben aparecer en la factura. NEXORA los recibirá por WhatsApp para revisar la solicitud.</p>
+              <div class="form-grid">
+                <label>Tipo de factura<select name="invoiceType"><option value="">Selecciona una opción</option><option>Persona física</option><option>Empresa / persona moral</option></select></label>
+                <label>RFC<input name="invoiceRfc" maxlength="13" autocomplete="off" placeholder="RFC del receptor"></label>
+                <label>Régimen fiscal<input name="invoiceRegime" autocomplete="off" placeholder="El que aparece en tu constancia fiscal"></label>
+                <label>Nombre completo o razón social<input name="invoiceName" autocomplete="organization"></label>
+                <label>Código postal fiscal<input name="invoicePostalCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+                <label class="full-width">Dirección de facturación<textarea name="invoiceAddress" rows="2" placeholder="Calle, número, colonia, municipio, estado y código postal"></textarea></label>
+              </div>
+            </div>
+          </fieldset>
           <label class="consent-check"><input type="checkbox" name="legalConsent" required><span>Confirmo que revisé el <a href="informacion.html#terminos" target="_blank" rel="noopener">aviso de términos de compra</a> y el <a href="informacion.html#privacidad" target="_blank" rel="noopener">aviso de privacidad</a>. Entiendo que la solicitud queda pendiente de disponibilidad y verificación manual.</span></label>
           <p class="checkout-disabled">Tus datos se guardan únicamente en este navegador en esta versión. No se envían a NEXORA hasta conectar un sistema de pedidos real.</p>
           <button class="button button-primary checkout-submit" type="submit">Continuar compra</button>
@@ -66,6 +81,7 @@
             <li><strong>Confirmación y entrega</strong><span>NEXORA confirmará tu pedido, el inventario y la entrega antes de finalizarlo.</span></li>
           </ol>
           <p class="manual-flow-note">Importante: esta página todavía no envía pedidos ni verifica transferencias automáticamente. No deposites hasta confirmar que los datos y la disponibilidad sean correctos con NEXORA.</p>
+          <a class="button button-secondary invoice-whatsapp" data-invoice-whatsapp hidden target="_blank" rel="noopener">Enviar datos de factura por WhatsApp</a>
         </section>
       </section>
       <aside class="order-summary" aria-label="Resumen de la solicitud">

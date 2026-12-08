@@ -1,59 +1,24 @@
 const catalogItems = [
   {
-    id:"fundas-personalizadas", name:"Fundas personalizadas para celular", category:"Accesorios para celular", type:"product", price:369, featured:true, new:false,
-    availability:"Consultar disponibilidad", cardText:"Funda personalizada compatible con cualquier modelo de teléfono.",
-    description:"Funda personalizada para proteger y darle un estilo único a tu teléfono. Consulta la disponibilidad para tu modelo antes de solicitarla.",
-    features:["Personalización de diseño","Compatibilidad con cualquier modelo","Consulta de modelo antes de confirmar","Precio por pieza: $369 MXN"],
-    delivery:"Tiempo de entrega y opciones de personalización por confirmar según el modelo y diseño.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por funda; el modelo, acabado y disponibilidad se confirman antes de cualquier pago."
+    id:"fundas-personalizadas", name:"Fundas personalizadas", category:"Protección para celular", type:"product", price:369, featured:true, new:false,
+    availability:"Consultar disponibilidad", cardText:"Diseña una funda con tu estilo para el modelo exacto de tu teléfono.",
+    description:"Funda personalizada para proteger tu teléfono y convertirlo en algo único. Escríbenos el modelo exacto y revisamos disponibilidad contigo.",
+    features:["Personalización de diseño","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $369 MXN"],
+    delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La disponibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por funda; el diseño y modelo se validan antes de confirmar."
   },
   {
-    id:"mica-telefono", name:"Mica para teléfono", category:"Accesorios para celular", type:"product", price:149, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Mica para casi cualquier modelo de teléfono; confirma compatibilidad antes de solicitar.",
-    description:"Mica protectora para la pantalla de tu teléfono. Consulta la disponibilidad indicando marca y modelo del equipo.",
-    features:["Compatible con casi cualquier modelo","Protección para pantalla","Consulta de compatibilidad","Precio por pieza: $149 MXN"],
-    delivery:"Disponibilidad y aplicación por confirmar según el modelo.", fulfillment:"Producto físico. La compatibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por mica; la compatibilidad depende del modelo exacto."
+    id:"fundas-uso-rudo", name:"Fundas de uso rudo", category:"Protección para celular", type:"product", price:199, featured:true, new:false,
+    availability:"Consultar disponibilidad", cardText:"Protección reforzada para el uso diario y el modelo que tú indiques.",
+    description:"Funda de uso rudo para proteger tu teléfono de golpes y desgaste diario. Indica marca y modelo exactos para revisar compatibilidad.",
+    features:["Protección reforzada","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $199 MXN"],
+    delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La compatibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por funda; el modelo exacto se valida antes de confirmar."
   },
   {
-    id:"curren-8291-negro", name:"Reloj Curren 8291", category:"Relojes", type:"product", price:769, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Reloj análogo Curren 8291 con cronógrafo, correa negra y movimiento de cuarzo.",
-    description:"El Curren 8291 combina un diseño deportivo y elegante con esfera grande, movimiento análogo de cuarzo y función de cronógrafo. Cuenta con correa negra tipo cuero, caja metálica y resistencia básica al agua para salpicaduras y lluvia ligera; no está diseñado para nadar o bucear.",
-    features:["Marca Curren · modelo 8291","Color disponible: negro","Movimiento análogo de cuarzo","Cronógrafo y calendario según versión","Correa negra tipo cuero","Resistencia básica al agua: 3 ATM / 30 m","Precio: $769 MXN"],
-    delivery:"Entrega por confirmar según disponibilidad de inventario.", fulfillment:"Producto físico. Solo hay color negro disponible; la existencia se confirma manualmente.", priceNote:"Precio publicado para el modelo negro; características menores pueden variar según la versión comercial."
-  },
-  {
-    id:"cmf-buds-2a", name:"Audífonos CMF Buds 2a", category:"Audio", type:"product", price:650, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Audífonos CMF Buds 2a disponibles en naranja, negro y gris.",
-    description:"Audífonos inalámbricos CMF Buds 2a para escuchar música, llamadas y contenido diario. Consulta la disponibilidad del color que prefieras antes de solicitar.",
-    features:["Modelo CMF Buds 2a","Colores: naranja, negro y gris","Conexión inalámbrica","Consulta de color antes de confirmar","Precio: $650 MXN"],
-    delivery:"Entrega y color disponibles por confirmar.", fulfillment:"Producto físico. La disponibilidad se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por par; el color y la existencia se confirman antes de cualquier pago."
-  },
-  {
-    id:"qcy-h3s", name:"Audífonos diadema QCY H3s", category:"Audio", type:"product", price:989, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Audífonos de diadema QCY H3s disponibles en blanco o negro.",
-    description:"Audífonos de diadema QCY H3s para disfrutar música, llamadas y contenido con comodidad. Consulta el color disponible antes de solicitar.",
-    features:["Modelo QCY H3s","Colores: blanco y negro","Diseño de diadema","Consulta de color antes de confirmar","Precio: $989 MXN"],
-    delivery:"Entrega y color disponibles por confirmar.", fulfillment:"Producto físico. La existencia se revisa manualmente antes de confirmar la solicitud.", priceNote:"Precio de referencia por par; el color y la existencia se confirman antes de cualquier pago."
-  },
-  {
-    id:"cargador-1hora-20w", name:"Cargador 1hora 20W", category:"Cargadores", type:"product", price:150, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Kit de cubo de carga 1hora con cable de 20W.",
-    description:"Kit de carga de la marca 1hora con cubo y cable de 20W para cargar dispositivos compatibles. Consulta la disponibilidad antes de solicitar.",
-    features:["Marca 1hora","Kit: cubo de carga + cable","Potencia de 20W","Consulta de compatibilidad","Precio: $150 MXN"],
-    delivery:"Entrega por confirmar según disponibilidad.", fulfillment:"Producto físico. La compatibilidad del cable y la existencia se revisan manualmente.", priceNote:"Precio de referencia por kit; confirma el tipo de conexión que necesitas antes de pagar."
-  },
-  {
-    id:"fundas-uso-rudo", name:"Fundas de uso rudo", category:"Accesorios para celular", type:"product", price:199, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Protección reforzada para casi cualquier modelo de teléfono.",
-    description:"Funda de uso rudo con protección reforzada para el uso diario. Disponible para casi cualquier modelo; consulta la compatibilidad antes de solicitar.",
-    features:["Protección reforzada","Compatible con casi cualquier modelo","Consulta de compatibilidad","Precio por pieza: $199 MXN"],
-    delivery:"Modelo y entrega por confirmar.", fulfillment:"Producto físico. La compatibilidad y existencia se revisan manualmente antes de confirmar.", priceNote:"Precio de referencia por funda; el modelo exacto y disponibilidad se confirman antes de cualquier pago."
-  },
-  {
-    id:"powerbank-anker-5000", name:"Powerbank Anker 5000mAh", category:"Cargadores", type:"product", price:499, featured:false, new:false,
-    availability:"Consultar disponibilidad", cardText:"Batería portátil Anker de 5000mAh y salida de hasta 22.5W.",
-    description:"Powerbank Anker de 5000mAh con potencia de hasta 22.5W para llevar carga adicional contigo. Consulta la disponibilidad antes de solicitar.",
-    features:["Marca Anker","Capacidad: 5000mAh","Potencia: hasta 22.5W","Batería portátil","Precio: $499 MXN"],
-    delivery:"Entrega por confirmar según disponibilidad.", fulfillment:"Producto físico. La existencia y compatibilidad de carga se revisan manualmente.", priceNote:"Precio de referencia por pieza; las especificaciones pueden variar según la versión comercial exacta."
+    id:"mica-telefono", name:"Micas para teléfono", category:"Protección para celular", type:"product", price:149, featured:true, new:false,
+    availability:"Consultar disponibilidad", cardText:"Protege la pantalla con una mica compatible con el modelo que necesitas.",
+    description:"Mica protectora para la pantalla de tu teléfono. Escribe marca y modelo para revisar compatibilidad y disponibilidad.",
+    features:["Protección para pantalla","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $149 MXN"],
+    delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La compatibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por mica; la compatibilidad depende del modelo exacto."
   }
 ];
 /* Legacy catalog entries removed: NEXORA now presents physical products. */
@@ -128,10 +93,9 @@ const catalogItems = [
 ]; */
 
 const catalogCategories = [
-  { name:"Accesorios para celular", number:"01", type:"product" },
-  { name:"Relojes", number:"02", type:"product" },
-  { name:"Audio", number:"03", type:"product" },
-  { name:"Cargadores", number:"04", type:"product" }
+  { name:"Fundas personalizadas", number:"01", type:"product" },
+  { name:"Fundas de uso rudo", number:"02", type:"product" },
+  { name:"Micas para teléfono", number:"03", type:"product" }
 ];
 
 const ROUTES = {
@@ -176,6 +140,8 @@ function getCart() {
     return stored.filter(item =>
       item &&
       catalogItems.some(product => product.id === item.id && canAddToCart(product)) &&
+      typeof item.model === "string" &&
+      item.model.trim().length > 0 &&
       Number.isInteger(item.quantity) &&
       item.quantity > 0
     );
@@ -196,7 +162,7 @@ function updateCartCount() {
   document.querySelectorAll("[data-cart-count]").forEach(el => el.textContent = count);
 }
 
-function addToCart(id) {
+function addToCart(id, model = "") {
   const product = catalogItems.find(item => item.id === id);
   if (!product) {
     announce("No encontramos esta solución en el catálogo.");
@@ -206,12 +172,17 @@ function addToCart(id) {
     announce(`${product.name}: no está disponible para agregar.`);
     return;
   }
+  const requestedModel = String(model || "").trim();
+  if (!requestedModel) {
+    announce("Escribe la marca y el modelo de tu teléfono antes de continuar.");
+    return;
+  }
   const cart = getCart();
-  const existing = cart.find(item => item.id === id);
+  const existing = cart.find(item => item.id === id && item.model === requestedModel);
   if (existing) existing.quantity += 1;
-  else cart.push({ id, quantity:1 });
+  else cart.push({ id, model:requestedModel, quantity:1 });
   saveCart(cart);
-  announce(`${product.name} agregado a tu solicitud`);
+  announce(`${product.name} · ${requestedModel} agregado a tu solicitud`);
 }
 
 function announce(message) {
@@ -250,6 +221,7 @@ function productCard(product) {
       ${maintenance}
       <p class="availability-state">${availabilityDescription(product)}</p>
       <div class="product-meta"><span class="price">${priceText(product)}</span></div>
+      ${product.type !== "service" ? `<label class="model-field">Modelo de tu teléfono<input type="text" data-model-for="${product.id}" placeholder="Ej. iPhone 13, Galaxy A54" autocomplete="off"></label>` : ""}
       ${product.type === "service" ? action : ""}
       ${product.type !== "service" ? action : ""}
     </div>
@@ -293,7 +265,10 @@ function initHeader() {
   });
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-add]:not(:disabled)");
-    if (button) addToCart(button.dataset.add);
+    if (button) {
+      const modelInput = button.closest(".product-info, .detail-copy")?.querySelector("[data-model-for]");
+      addToCart(button.dataset.add, modelInput?.value);
+    }
   });
   updateCartCount();
 }
@@ -435,6 +410,7 @@ function initCart() {
         <div class="cart-item-copy">
           <small>${productTypeLabel(product)} · ${product.category}</small>
           <h3>${product.name}</h3>
+          <p class="cart-model"><strong>Modelo:</strong> ${escapeHtml(item.model || "No indicado")}</p>
           <strong>${priceText(product)}</strong>
           ${product.maintenance ? `<p>Mantenimiento: ${money(product.maintenance)} MXN/mes</p>` : ""}
         </div>
@@ -473,6 +449,10 @@ function initCart() {
 
 function normalizeText(value) {
   return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>'"]/g, character => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "'":"&#39;", '"':"&quot;" }[character]));
 }
 
 function initPostalLookup() {
@@ -525,26 +505,15 @@ function initCheckout() {
     const product = catalogItems.find(entry => entry.id === item.id);
     return sum + (product?.price || 0) * item.quantity;
   },0);
-  const includesService = cart.some(item => catalogItems.find(product => product.id === item.id)?.type === "service");
   document.querySelector("[data-checkout-count]").textContent = `${count} artículo${count === 1 ? "" : "s"}`;
-  document.querySelector("[data-checkout-total]").textContent = priceText({ type:includesService ? "service" : "product", price:subtotal });
+  document.querySelector("[data-checkout-total]").textContent = priceText({ type:"product", price:subtotal });
   document.querySelector("[data-checkout-items]").innerHTML = cart.length
     ? cart.map(item => {
       const product = catalogItems.find(entry => entry.id === item.id);
-      return product ? `<li><span>${product.name} × ${item.quantity}<small>${productTypeLabel(product)}</small></span><strong>${priceText({ type:product.type, price:product.price * item.quantity })}</strong></li>` : "";
+      return product ? `<li><span>${product.name} × ${item.quantity}<small>Modelo: ${escapeHtml(item.model || "No indicado")}</small></span><strong>${priceText({ type:"product", price:product.price * item.quantity })}</strong></li>` : "";
     }).join("")
     : "<li>Agrega un producto al carrito para continuar.</li>";
   initPostalLookup();
-  const invoiceToggle = document.querySelector("#wants-invoice");
-  const invoiceFields = document.querySelector("#invoice-fields");
-  const invoiceInputs = invoiceFields ? [...invoiceFields.querySelectorAll("input, select, textarea")] : [];
-  const syncInvoiceFields = () => {
-    const enabled = Boolean(invoiceToggle?.checked);
-    if (invoiceFields) invoiceFields.hidden = !enabled;
-    invoiceInputs.forEach(input => { input.required = enabled; });
-  };
-  invoiceToggle?.addEventListener("change", syncInvoiceFields);
-  syncInvoiceFields();
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (!count) {
@@ -554,54 +523,34 @@ function initCheckout() {
     if (!form.reportValidity()) return;
     const formData = Object.fromEntries(new FormData(form).entries());
     const draft = {
-      status:"datos-completos-pendiente-transferencia",
+      status:"solicitud-pendiente-de-disponibilidad",
       createdAt:new Date().toISOString(),
-      items:cart.map(item => ({ id:item.id, quantity:item.quantity })),
+      items:cart.map(item => ({ id:item.id, model:item.model, quantity:item.quantity })),
       customer:formData,
-      legal:{ consent:true, acceptedAt:new Date().toISOString(), version:"legal-pending-v1" },
       total:subtotal
     };
     try {
       localStorage.setItem("nexora-request-draft", JSON.stringify(draft));
       const status = document.querySelector("#request-status");
-      status.textContent = "Datos guardados en este navegador. Revisa las instrucciones de transferencia para continuar.";
+      status.textContent = "Solicitud preparada. Abre WhatsApp para consultar disponibilidad con Fernando.";
       status.classList.add("request-saved");
-      document.querySelector("[data-transfer-steps]").hidden = false;
-      document.querySelector("[data-transfer-steps]").scrollIntoView({ behavior:"smooth", block:"start" });
       form.querySelector(".checkout-submit").disabled = true;
-      form.querySelector(".checkout-submit").textContent = "Datos guardados";
+      form.querySelector(".checkout-submit").textContent = "Solicitud preparada";
       const orderMessage = [
-        "Hola, quiero confirmar mi pedido de NEXORA.",
+        "Hola, quiero consultar disponibilidad en NEXORA.",
         `Nombre: ${formData.firstName} ${formData.lastName}`,
         `Teléfono: ${formData.phone}`,
         `Dirección: ${formData.street}, ${formData.number || "sin número"}, ${formData.colony}, ${formData.locality}, ${formData.municipality}, ${formData.state}, C.P. ${formData.postalCode}`,
         `Indicaciones: ${formData.notes || "Ninguna"}`,
-        `Productos: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} x${item.quantity}`).join(", ")}`,
+        `Productos: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} · modelo ${item.model} x${item.quantity}`).join(", ")}`,
         `Total referencial: ${money(subtotal)} MXN`,
-        "Adjunto mi comprobante de transferencia en este chat."
+        "Quedo atento a la confirmación de disponibilidad y al siguiente paso."
       ].join("\n");
       const orderUrl = new URL("https://wa.me/523345717093");
       orderUrl.searchParams.set("text", orderMessage);
       const orderLink = document.querySelector("[data-order-whatsapp]");
       orderLink.href = orderUrl.toString();
       orderLink.hidden = false;
-      if (formData.wantsInvoice === "Sí") {
-        const message = [
-          "Hola, quiero solicitar factura para mi pedido de NEXORA.",
-          `Nombre del cliente: ${formData.invoiceName}`,
-          `Tipo de factura: ${formData.invoiceType}`,
-          `RFC: ${formData.invoiceRfc}`,
-          `Régimen fiscal: ${formData.invoiceRegime}`,
-          `Código postal fiscal: ${formData.invoicePostalCode}`,
-          `Dirección de facturación: ${formData.invoiceAddress}`,
-          `Pedido de referencia: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} x${item.quantity}`).join(", ")}`
-        ].join("\n");
-        const whatsappUrl = new URL("https://wa.me/523345717093");
-        whatsappUrl.searchParams.set("text", message);
-        const invoiceLink = document.querySelector("[data-invoice-whatsapp]");
-        invoiceLink.href = whatsappUrl.toString();
-        invoiceLink.hidden = false;
-      }
     } catch {
       announce("No se pudieron guardar los datos en este navegador.");
     }

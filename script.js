@@ -222,8 +222,7 @@ function productCard(product) {
       <p class="availability-state">${availabilityDescription(product)}</p>
       <div class="product-meta"><span class="price">${priceText(product)}</span></div>
       ${product.type !== "service" ? `<label class="model-field">Modelo de tu teléfono<input type="text" data-model-for="${product.id}" placeholder="Ej. iPhone 13, Galaxy A54" autocomplete="off"></label>` : ""}
-      ${product.type === "service" ? action : ""}
-      ${product.type !== "service" ? action : ""}
+      ${action}
     </div>
   </article>`;
 }
@@ -267,7 +266,14 @@ function initHeader() {
     const button = event.target.closest("[data-add]:not(:disabled)");
     if (button) {
       const modelInput = button.closest(".product-info, .detail-copy")?.querySelector("[data-model-for]");
+      const originalText = button.textContent;
       addToCart(button.dataset.add, modelInput?.value);
+      button.textContent = "Agregado";
+      button.disabled = true;
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.disabled = false;
+      }, 1500);
     }
   });
   updateCartCount();

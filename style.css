@@ -243,6 +243,9 @@ body.home-page .section-alt { padding-top:42px; }
 .full-width { grid-column:1/-1; }
 .field-status { grid-column:1/-1; min-height:18px; margin:-5px 0 0; color:#7b5f00; font-size:12px; }
 .field-status-success { color:#287b63; }
+.consent-check { display:flex; gap:10px; align-items:flex-start; margin:18px 0; color:#4f5c70; font-size:12px; line-height:1.55; }
+.consent-check input { flex:0 0 auto; margin-top:3px; accent-color:#6d5dfc; }
+.consent-check a { color:#5143c7; font-weight:800; text-decoration:underline; }
 .checkout-submit { width:100%; }
 .transfer-steps { margin-top:28px; padding:26px; border:2px solid #6d5dfc; border-radius:14px; background:linear-gradient(145deg,#f6f4ff,#edfffb); scroll-margin-top:20px; }
 .transfer-steps[hidden] { display:none; }

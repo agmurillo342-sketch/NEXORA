@@ -267,3 +267,33 @@ body.home-page .section-alt { padding-top:42px; }
   .full-width { grid-column:auto; }
 }
 
+/* NEXORA technology palette: dark purple, white and black */
+:root { --night:#130b24; --paper:#f7f5fb; --graphite:#221a31; --green:#8b5cf6; --green-dark:#6d28d9; --line:#ddd6ea; --muted:#71677f; }
+body { background:#fff; color:#130b24; }
+.announcement { background:#130b24; color:#f8f5ff; }
+.announcement span { color:#c4b5fd; }
+.site-header { background:rgba(255,255,255,.98); }
+.main-nav a:hover, .breadcrumbs a:hover { color:#6d28d9; }
+.hero-visual { background:radial-gradient(circle at 50% 42%,#fff 0 14%,transparent 15%), linear-gradient(145deg,#eee7ff,#d9cdf5); }
+.browser-content { background:linear-gradient(135deg,#fff 0 54%,#e9ddff 54%); }
+.browser-eyebrow, .hero-badge strong, .product-card-cta, .availability-state { color:#6d28d9; }
+.browser-content b { background:#6d28d9; }
+.category-card, .product-media { background:linear-gradient(145deg,#fff,#eee8fa); }
+.category-card:nth-child(2), .category-card:nth-child(5) { background:linear-gradient(145deg,#f8f6ff,#e8def9); }
+.product-media.product-fundas-personalizadas { background:linear-gradient(145deg,#e8ddff,#faf8ff); }
+.product-media.product-mica-telefono { background:linear-gradient(145deg,#f4f0ff,#fff); }
+.product-media.product-fundas-uso-rudo { background:linear-gradient(145deg,#e2d8f3,#f8f6ff); }
+.product-media.product-fundas-personalizadas .product-art { background:linear-gradient(145deg,#6d28d9,#a78bfa); }
+.product-media.product-mica-telefono .product-art { background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(167,139,250,.42)); border-color:#fff; }
+.product-media.product-fundas-uso-rudo .product-art { background:#130b24; border-color:#c4b5fd; }
+.availability-cta { background:#fff; }
+.availability-cta-inner { background:linear-gradient(135deg,#f1ebff,#fff); border:1px solid #e4daf5; }
+.availability-cta h2 { color:#130b24; }
+.availability-cta-button { background:#130b24; }
+.availability-cta-button:hover { background:#6d28d9; }
+.site-footer { background:#130b24; }
+.button-primary { background:#130b24; }
+.button-primary:hover { background:#6d28d9; }
+.invoice-whatsapp { background:#130b24; }
+.request-saved { background:#f0eaff; color:#3b1b69; }
+

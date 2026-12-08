@@ -211,7 +211,7 @@ function productCard(product) {
   return `<article class="product-card">
     <a href="${productUrl}" aria-label="Ver detalles de ${product.name}">
       <div class="product-media ${product.type} product-${product.id}">
-        ${product.images?.[0] ? `<img class="product-card-image" src="${product.images[0]}" alt="${product.name}" loading="lazy">` : '<span class="product-art" aria-hidden="true"></span>'}
+        ${product.images?.[0] ? `<div class="product-card-image" role="img" aria-label="${product.name}" style="background-image:url('${product.images[0]}')"></div>` : '<span class="product-art" aria-hidden="true"></span>'}
       </div>
     </a>
     <div class="product-info">

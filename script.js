@@ -570,6 +570,21 @@ function initCheckout() {
       document.querySelector("[data-transfer-steps]").scrollIntoView({ behavior:"smooth", block:"start" });
       form.querySelector(".checkout-submit").disabled = true;
       form.querySelector(".checkout-submit").textContent = "Datos guardados";
+      const orderMessage = [
+        "Hola, quiero confirmar mi pedido de NEXORA.",
+        `Nombre: ${formData.firstName} ${formData.lastName}`,
+        `Teléfono: ${formData.phone}`,
+        `Dirección: ${formData.street}, ${formData.number || "sin número"}, ${formData.colony}, ${formData.locality}, ${formData.municipality}, ${formData.state}, C.P. ${formData.postalCode}`,
+        `Indicaciones: ${formData.notes || "Ninguna"}`,
+        `Productos: ${cart.map(item => `${catalogItems.find(product => product.id === item.id)?.name || item.id} x${item.quantity}`).join(", ")}`,
+        `Total referencial: ${money(subtotal)} MXN`,
+        "Adjunto mi comprobante de transferencia en este chat."
+      ].join("\n");
+      const orderUrl = new URL("https://wa.me/523345717093");
+      orderUrl.searchParams.set("text", orderMessage);
+      const orderLink = document.querySelector("[data-order-whatsapp]");
+      orderLink.href = orderUrl.toString();
+      orderLink.hidden = false;
       if (formData.wantsInvoice === "Sí") {
         const message = [
           "Hola, quiero solicitar factura para mi pedido de NEXORA.",

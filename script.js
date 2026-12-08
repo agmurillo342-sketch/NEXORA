@@ -1,21 +1,21 @@
 const catalogItems = [
   {
     id:"fundas-personalizadas", name:"Fundas personalizadas", category:"Protección para celular", type:"product", price:369, featured:true, new:false,
-    availability:"Consultar disponibilidad", cardText:"Diseña una funda con tu estilo para el modelo exacto de tu teléfono.",
+    availability:"Consultar disponibilidad", images:["/assets/products/funda-personalizada-1.png","/assets/products/funda-personalizada-2.png","/assets/products/funda-personalizada-3.png"], cardText:"Diseña una funda con tu estilo para el modelo exacto de tu teléfono.",
     description:"Funda personalizada para proteger tu teléfono y convertirlo en algo único. Escríbenos el modelo exacto y revisamos disponibilidad contigo.",
     features:["Personalización de diseño","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $369 MXN"],
     delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La disponibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por funda; el diseño y modelo se validan antes de confirmar."
   },
   {
     id:"fundas-uso-rudo", name:"Fundas de uso rudo", category:"Protección para celular", type:"product", price:199, featured:true, new:false,
-    availability:"Consultar disponibilidad", cardText:"Protección reforzada para el uso diario y el modelo que tú indiques.",
+    availability:"Consultar disponibilidad", images:["/assets/products/funda-rudo-1.png","/assets/products/funda-rudo-2.png"], cardText:"Protección reforzada para el uso diario y el modelo que tú indiques.",
     description:"Funda de uso rudo para proteger tu teléfono de golpes y desgaste diario. Indica marca y modelo exactos para revisar compatibilidad.",
     features:["Protección reforzada","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $199 MXN"],
     delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La compatibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por funda; el modelo exacto se valida antes de confirmar."
   },
   {
     id:"mica-telefono", name:"Micas para teléfono", category:"Protección para celular", type:"product", price:149, featured:true, new:false,
-    availability:"Consultar disponibilidad", cardText:"Protege la pantalla con una mica compatible con el modelo que necesitas.",
+    availability:"Consultar disponibilidad", images:["/assets/products/mica-1.png","/assets/products/mica-2.png"], cardText:"Protege la pantalla con una mica compatible con el modelo que necesitas.",
     description:"Mica protectora para la pantalla de tu teléfono. Escribe marca y modelo para revisar compatibilidad y disponibilidad.",
     features:["Protección para pantalla","Compatible con casi cualquier modelo","Modelo de teléfono requerido","Precio por pieza: $149 MXN"],
     delivery:"Envío nacional por Mercado Envíos.", fulfillment:"La compatibilidad se confirma por WhatsApp antes de confirmar la solicitud.", priceNote:"Precio por mica; la compatibilidad depende del modelo exacto."
@@ -210,8 +210,8 @@ function productCard(product) {
     : "";
   return `<article class="product-card">
     <a href="${productUrl}" aria-label="Ver detalles de ${product.name}">
-      <div class="product-media ${product.type} product-${product.id}" role="img" aria-label="Ilustración de ${productTypeLabel(product).toLowerCase()}">
-        <span class="product-art" aria-hidden="true"></span>
+      <div class="product-media ${product.type} product-${product.id}">
+        ${product.images?.[0] ? `<img class="product-card-image" src="${product.images[0]}" alt="${product.name}" loading="lazy">` : '<span class="product-art" aria-hidden="true"></span>'}
       </div>
     </a>
     <div class="product-info">
@@ -371,6 +371,17 @@ function initProduct() {
   document.querySelector("[data-product-delivery]").textContent = product.delivery;
   document.querySelector("[data-product-fulfillment]").textContent = product.fulfillment;
   document.querySelector("[data-product-features]").innerHTML = product.features.map(feature => `<li>${feature}</li>`).join("");
+  const gallery = document.querySelector("[data-product-gallery]");
+  if (gallery && product.images?.length) {
+    gallery.innerHTML = `<figure class="gallery-main"><img data-gallery-main src="${product.images[0]}" alt="${product.name}" loading="eager"></figure><div class="gallery-thumbs" role="list">${product.images.map((src, index) => `<button class="gallery-thumb${index === 0 ? " is-active" : ""}" type="button" data-gallery-thumb data-gallery-src="${src}" aria-label="Ver imagen ${index + 1} de ${product.name}"><img src="${src}" alt="${product.name}, imagen ${index + 1}" loading="lazy"></button>`).join("")}</div>`;
+    gallery.addEventListener("click", event => {
+      const thumb = event.target.closest("[data-gallery-src]");
+      if (!thumb) return;
+      const main = gallery.querySelector("[data-gallery-main]");
+      main.src = thumb.dataset.gallerySrc;
+      gallery.querySelectorAll("[data-gallery-thumb]").forEach(button => button.classList.toggle("is-active", button === thumb));
+    });
+  }
   const addButton = document.querySelector("[data-add-product]");
   addButton.dataset.add = product.id;
   addButton.disabled = !canAddToCart(product);
@@ -378,13 +389,6 @@ function initProduct() {
   addButton.setAttribute("aria-label", product.type === "service"
     ? `Agregar ${product.name} a mi solicitud`
     : `Agregar ${product.name} al carrito`);
-  const illustration = document.querySelector("[data-product-illustration]");
-  illustration.classList.add(product.type);
-  illustration.classList.add(`product-${product.id}`);
-  illustration.setAttribute(
-    "aria-label",
-    product.type === "service" ? "Ilustración de una página web para negocio" : "Ilustración de un producto físico"
-  );
   const description = document.querySelector('meta[name="description"]');
   if (description) description.content = `${product.name} de NEXORA: ${product.description}`;
   document.title = `${product.name} — NEXORA`;
